@@ -7,7 +7,7 @@ app = marimo.App(width="medium", css_file="custom.css")
 @app.cell
 def _(mo):
     mo.md(r"""
-    # ff
+    # start
     """)
     return
 
@@ -179,7 +179,6 @@ def _(plot_scatter_value, value_24_25_df):
     # Usage:
     fig_value = plot_scatter_value(value_24_25_df, x='averageCompensation', y='Average_Market_Value_Numeric', logo_col='url', category='Club_x')
     fig_value
-
     return
 
 
@@ -281,7 +280,6 @@ def _(leagues_mapping, market_value_df, mo, utils):
     league_highlighted = mo.ui.dropdown(market_value_df.League.unique(), label="League Highlight", value=None)
     agg_selection = mo.ui.dropdown(["Average","Total"], label="Type", value="Total")
     league_market_value_selections = mo.hstack([leagues_selection,league_highlighted,agg_selection], justify="center" )
-
     return (
         agg_selection,
         league_highlighted,
@@ -647,7 +645,6 @@ def _(countries, leagues, mo):
     country_selection = mo.ui.dropdown(countries.value,label="Country", value=countries.value[0]
         )
     type_ranking = mo.ui.dropdown(["Global","Confederation"],label="Type", value="Global")
-
     return country_selection, league, type_ranking
 
 
@@ -655,7 +652,7 @@ def _(countries, leagues, mo):
 def _(country_selection, league, mo, pr_df, type_ranking):
     clubs = pr_df[(pr_df.country==country_selection.value)&(pr_df.competitionName==league.value)].contestantClubName.unique()
 
-    club_highlight = mo.ui.dropdown(clubs,label="Team", value=clubs[0])
+    club_highlight = mo.ui.dropdown(clubs,label="Team")
 
     power_rankings_selection = mo.hstack([type_ranking,club_highlight], justify="center")
     return club_highlight, power_rankings_selection
@@ -1052,7 +1049,7 @@ def _(mo):
 
 @app.cell
 def _(pd):
-    afc_fixtures_df = pd.read_csv('all_afc_fixtures_df_detail.csv')
+    afc_fixtures_df = pd.read_csv('data/all_afc_fixtures_df_detail.csv')
     afc_fixtures_df["home_country_name"] = afc_fixtures_df.home_country_name.replace({"South Korea":"Korea Republic"})
     afc_fixtures_df["away_country_name"] = afc_fixtures_df.away_country_name.replace({"South Korea":"Korea Republic"})
     return (afc_fixtures_df,)
@@ -1060,7 +1057,7 @@ def _(pd):
 
 @app.cell
 def _(DeltaTable):
-    leagues_dt = DeltaTable("lake/silver/sportsmonks/leagues")
+    leagues_dt = DeltaTable("data/lake/silver/sportsmonks/leagues")
     leagues_df = leagues_dt.to_pandas()
     return (leagues_df,)
 
@@ -1118,14 +1115,14 @@ def _(mo):
 @app.cell
 def _(DeltaTable, pd):
     # Local path or remote storage URI
-    competitions_table_path = "lake/silver/competitions"
+    competitions_table_path = "data/lake/silver/competitions"
 
     dt_competitions = DeltaTable(competitions_table_path)
 
     competitions_df = dt_competitions.to_pandas()
 
     # Local path or remote storage URI
-    table_path = "lake/silver/power_rankings"
+    table_path = "data/lake/silver/power_rankings"
 
     dt = DeltaTable(table_path)
 
@@ -1224,6 +1221,11 @@ def _(pd, transform_names):
 
     contract_per_category = contract_df[contract_df.teamRegistered=="First team (Professional League)"].groupby(["category"]).agg(totalCompensation=("totalCompensationForTheSeason","sum"),averageCompensation = ("totalCompensationForTheSeason","median")).reset_index().round()
     return (contract_per_club,)
+
+
+@app.cell
+def _():
+    return
 
 
 if __name__ == "__main__":

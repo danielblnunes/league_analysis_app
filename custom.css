@@ -1,0 +1,98 @@
+/* Embed your HouschkaPro font */
+@font-face {
+    font-family: 'HouschkaPro';
+    src: url('assets/fonts/Houschka Pro/HouschkaPro-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+}
+
+/* Set the CSS variable for headings (supported by Marimo) */
+:root {
+  --marimo-heading-font: 'HouschkaPro', sans-serif;
+  --marimo-text-font: 'HouschkaPro', sans-serif; /* also set text font */
+}
+
+
+.containercentered {
+  display: flex;
+  justify-content: left; /* horizontal */
+  align-items: center;     /* vertical */
+  height: 10vh;           /* fill the viewport */
+}
+
+.centered {
+  background: lightcoral;
+  padding: 1em 2em;
+}
+
+.top-font {
+    font-family: 'HouschkaPro', sans-serif !important;
+    font-size: 28px;
+    font-weight: 800;
+    padding: 2em 2em 2em 0.2em;
+    color: #213C76;
+    text-wrap: nowrap;
+    text-align: left;
+}
+.custom-font {
+    font-family: 'HouschkaPro', sans-serif !important;
+    font-size: 20px;
+    font-weight: 800;
+    padding: 1em 2em 0em 1.1em;
+    color: #213C76;
+    text-wrap: nowrap;
+}
+
+.subtitle-font {
+    font-family: 'HouschkaPro', sans-serif !important;
+    font-size: 14px;
+    font-weight: 700;
+    color: grey;
+    padding: 0em 2em 1em 2em;
+    text-wrap: nowrap;
+}
+
+.custom-title {
+    font-family: 'HouschkaPro', sans-serif !important;
+    font-size: 20px;
+    font-weight: 800;
+    padding: 1em 2em 0em 1.1em;
+    color: #c1ae79;
+    text-wrap: nowrap;
+}
+
+.text {
+    font-family: 'HouschkaPro', sans-serif !important;
+    font-size: 18px;
+    font-weight: 900;
+    color: rgb(177, 88, 88);
+    padding: 0em 2em 1em 2em;
+    text-wrap: nowrap;
+}
+
+.ptext {
+    font-family: 'HouschkaPro', sans-serif !important;
+    font-size: 14px;
+    font-weight: 400;
+    color: #4f4f4f;
+    padding: 0.1em 3em 0.1em 3em;
+    text-wrap: pretty;
+
+}
+
+.content-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem; /* spacing between left and right */
+  margin-top: 1rem;
+}
+
+.left-panel {
+  flex: 3; /* smaller portion */
+
+}
+.right-panel {
+  flex: 2; /* more space for the text */
+
+}
