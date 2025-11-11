@@ -1,0 +1,15 @@
+Ajman Club,https://uae-proleague.s3.me-south-1.amazonaws.com/uploads/team/images/logo_1508503989.png
+Al Ain FC,https://uae-proleague.s3.me-south-1.amazonaws.com/uploads/team/images/logoL_445642163.png
+Al Bataeh FC,https://uae-proleague.s3.me-south-1.amazonaws.com/uploads/team/images/logoL_811731020.png
+Al Dhafra FC,https://uae-proleague.s3.me-south-1.amazonaws.com/uploads/team/images/logoL_953006148.png
+Al Jazira Club,https://uae-proleague.s3.me-south-1.amazonaws.com/uploads/team/images/logoL_456481928.png
+Al Nasr FC,https://uae-proleague.s3.me-south-1.amazonaws.com/uploads/team/images/logoL_250542630.png
+Al Wahda FC,https://uae-proleague.s3.me-south-1.amazonaws.com/uploads/team/images/logoL_1537285655.png
+Al Wasl,https://uae-proleague.s3.me-south-1.amazonaws.com/uploads/team/images/logoL_1166767662.png
+Ban Yas,https://uae-proleague.s3.me-south-1.amazonaws.com/uploads/team/images/logoL_52994345.png
+Dibba FC,https://uae-proleague.s3.me-south-1.amazonaws.com/uploads/team/images/logoL_1052843915.png
+Kalba,https://uae-proleague.s3.me-south-1.amazonaws.com/uploads/team/images/logoL_1012842572.png
+Khorfakkan,https://uae-proleague.s3.me-south-1.amazonaws.com/uploads/team/images/logoL_146800710.png
+Shabab Al Ahli,https://uae-proleague.s3.me-south-1.amazonaws.com/uploads/team/images/logoL_189865615.png
+Sharjah FC,https://uae-proleague.s3.me-south-1.amazonaws.com/uploads/team/images/logoL_1463264784.png
+

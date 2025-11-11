@@ -1,0 +1,13 @@
+league_id,league_name_standard,league_short,datasource_name_transfermarkt,datasource_name_opta,datasource_name_sportsmonks,country_id,confederation_id,color_hex,logo_url,display_order
+ESP1,La Liga,La Liga,La Liga,La Liga,Spain La Liga,ESP,UEFA,#FFD700,https://upload.wikimedia.org/wikipedia/en/9/92/La_Liga_logo.svg,1
+ENG1,Premier League,EPL,Premier League,Premier League,England Premier League,ENG,UEFA,#3B045B,https://upload.wikimedia.org/wikipedia/en/f/f2/Premier_League_Logo.svg,2
+GER1,Bundesliga,Bundesliga,Bundesliga,Bundesliga,Germany Bundesliga,GER,UEFA,#E32219,https://upload.wikimedia.org/wikipedia/en/d/df/Bundesliga_logo_%282017%29.svg,3
+ITA1,Serie A,Serie A,Serie A,Serie A,Italy Serie A,ITA,UEFA,#1E90FF,https://upload.wikimedia.org/wikipedia/en/e/e1/Serie_A_logo_%282019%29.svg,4
+FRA1,Ligue 1,Ligue 1,Ligue 1,Ligue 1,France Ligue 1,FRA,UEFA,#FFD700,https://upload.wikimedia.org/wikipedia/en/5/5e/Ligue1_Uber_Eats_logo.svg,5
+PRT1,Primeira Liga,Liga Portugal,Primeira Liga,Primeira Liga,Portugal Primeira Liga,PRT,UEFA,#7f7f7f,https://upload.wikimedia.org/wikipedia/en/f/f0/Liga_Portugal_logo.svg,6
+USA1,Major League Soccer,MLS,Major League Soccer,MLS,USA MLS,USA,CONCACAF,#DA291C,https://upload.wikimedia.org/wikipedia/en/7/76/Major_League_Soccer_logo.svg,7
+UAE1,UAE Pro League,Pro League,Arabian Gulf League,UAE Pro League,UAE Pro League,UAE,AFC,#1f77b4,https://upload.wikimedia.org/wikipedia/en/1/10/UAE_Pro_League_logo.svg,8
+SA1,Saudi Pro League,Saudi League,Saudi Professional League,Saudi Pro League,Saudi League,SAU,AFC,#e377c2,https://upload.wikimedia.org/wikipedia/en/5/54/Saudi_Pro_League_logo.svg,9
+QSL,Qatar Stars League,Stars League,Qatari Stars League,Qatar Stars League,Qatar League,QAT,AFC,#d62728,https://upload.wikimedia.org/wikipedia/en/7/7b/Qatar_Stars_League_logo.svg,10
+JPN1,J1 League,J1,J-League,J1 League,Japan J1 League,JPN,AFC,#2ca02c,https://upload.wikimedia.org/wikipedia/en/5/54/J1_League_logo.svg,11
+KOR1,K League 1,K1,K-League,K League 1,South Korea K League,KOR,AFC,#BF58B5,https://upload.wikimedia.org/wikipedia/en/e/e8/K_League_1_logo.svg,12

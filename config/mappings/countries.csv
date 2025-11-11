@@ -1,0 +1,13 @@
+country_id,country_name,confederation_id,iso2,color_hex,flag_url
+ESP,Spain,UEFA,ES,#C60B1E,https://flagcdn.com/w40/es.png
+ENG,England,UEFA,GB,#FFFFFF,https://flagcdn.com/w40/gb-eng.png
+GER,Germany,UEFA,DE,#000000,https://flagcdn.com/w40/de.png
+ITA,Italy,UEFA,IT,#008C45,https://flagcdn.com/w40/it.png
+FRA,France,UEFA,FR,#0055A4,https://flagcdn.com/w40/fr.png
+PRT,Portugal,UEFA,PT,#006600,https://flagcdn.com/w40/pt.png
+USA,United States,CONCACAF,US,#3C3B6E,https://flagcdn.com/w40/us.png
+UAE,United Arab Emirates,AFC,AE,#00732F,https://flagcdn.com/w40/ae.png
+SAU,Saudi Arabia,AFC,SA,#006C35,https://flagcdn.com/w40/sa.png
+QAT,Qatar,AFC,QA,#8A1538,https://flagcdn.com/w40/qa.png
+JPN,Japan,AFC,JP,#BC002D,https://flagcdn.com/w40/jp.png
+KOR,South Korea,AFC,KR,#003478,https://flagcdn.com/w40/kr.png
