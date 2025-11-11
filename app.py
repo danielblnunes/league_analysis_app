@@ -1,12 +1,14 @@
 import marimo
 
-__generated_with = "0.15.0"
+__generated_with = "0.17.7"
 app = marimo.App(width="medium", css_file="custom.css")
 
 
 @app.cell
 def _(mo):
-    mo.md(r"""# ff""")
+    mo.md(r"""
+    # ff
+    """)
     return
 
 
@@ -18,7 +20,9 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo, uaepl_logo_landscape):
-    mo.md(f"""<div class="containercentered"> <b class="top-font">LEAGUE COMPETITIVENESS AND PERFORMANCE</b><span>{uaepl_logo_landscape}</span></div>""")
+    mo.md(f"""
+    <div class="containercentered"> <b class="top-font">LEAGUE COMPETITIVENESS AND PERFORMANCE</b><span>{uaepl_logo_landscape}</span></div>
+    """)
     return
 
 
@@ -26,7 +30,6 @@ def _(mo, uaepl_logo_landscape):
 def _(combined_df, mo):
     leagues_drop = mo.ui.dropdown(combined_df.League.unique(),value="UAE1" ,label="League")
     seasons_drop = mo.ui.dropdown(combined_df.Season.unique(), value = sorted(combined_df.Season.unique())[-1],label="Season")
-
     return leagues_drop, seasons_drop
 
 
@@ -38,14 +41,15 @@ def _(filtered_combined_df, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""<div class = "ptext">This report provides a comprehensive assessment of league competitiveness and attractiveness through comparative analysis with peer leagues. By examining club performance, international standings, market dynamics, and competitive balance metrics, the analysis establishes a framework for monitoring league development, evaluating policy effectiveness, and informing strategic decision-making on regulatory measures that drive sustainable growth.<br></div>""")
+    mo.md(r"""
+    <div class = "ptext">This report provides a comprehensive assessment of league competitiveness and attractiveness through comparative analysis with peer leagues. By examining club performance, international standings, market dynamics, and competitive balance metrics, the analysis establishes a framework for monitoring league development, evaluating policy effectiveness, and informing strategic decision-making on regulatory measures that drive sustainable growth.<br></div>
+    """)
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(
-        r"""
+    mo.md(r"""
     <span class="custom-title">WITHIN-LEAGUE PERFORMANCE ANALYSIS</span>
 
     <div class="ptext">This section evaluates club performance relative to their financial positioning by comparing league standings against market valuations. The analysis reveals which clubs maximize their resources effectively versus those underperforming relative to their market strength.<br><br>
@@ -55,8 +59,7 @@ def _(mo):
     <b>-  Season Performance Matrix</b>: Scatter plot displaying market value rank (x-axis) versus league position (y-axis) with reference diagonal and individual club markers highlighting over/underperformance patterns for the current season<br><br>
 
     <b>-  Multi-Season Performance Trajectory</b>: Five-season trend analysis tracking individual club performance consistency and evolution patterns<br><br></div>
-    """
-    )
+    """)
     return
 
 
@@ -149,24 +152,24 @@ def _(
 ):
     def plot_o_u_points_contract(df,x_col,y_col,diff_col):
 
-    
+
         over_under_plot = over_under_performance_plot(df,x_col,y_col,diff_col)
-    
-    
+
+
         season_name = "2024/2025"
-    
+
         title_over_under = mo.md("""
         <span class="custom-font">OVER/UNDER PERFORMANCE</span>
         """
         )
-    
+
         subtitle_over_under = mo.md(f"""<span class="subtitle-font">LEAGUE POSITION VS CONTRACT VALUE FOR <b>{season_name}</b> SEASON</span>"""
         )
-    
+
         chart_over_under = mo.vstack([mo.hstack([mo.vstack([title_over_under, subtitle_over_under],align="start", justify="center"),logos_uaepl_opta], align="stretch",justify="space-around"),over_under_plot])
 
         return chart_over_under
-    
+
     plot_o_u_points_contract(market_value_contract_value_24_25,"totalRank","Rank","rankDiffMarketContractTotal")
     return
 
@@ -177,14 +180,12 @@ def _(plot_scatter_value, value_24_25_df):
     fig_value = plot_scatter_value(value_24_25_df, x='averageCompensation', y='Average_Market_Value_Numeric', logo_col='url', category='Club_x')
     fig_value
 
-
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(
-        """
+    mo.md("""
     <span class="custom-title">AFC CHAMPIONS LEGUE PERFORMANCE</span>
 
     <div class="ptext">This analysis examines competitive depth and success within Asia's premier club competition across the past four seasons, utilizing three key performance indicators per participating nation:<br><br>
@@ -201,8 +202,7 @@ def _(mo):
     Multi-season comparative chart displaying selected metric by country across four seasons<br><br>
 
     </div>
-    """
-    )
+    """)
     return
 
 
@@ -282,7 +282,6 @@ def _(leagues_mapping, market_value_df, mo, utils):
     agg_selection = mo.ui.dropdown(["Average","Total"], label="Type", value="Total")
     league_market_value_selections = mo.hstack([leagues_selection,league_highlighted,agg_selection], justify="center" )
 
-
     return (
         agg_selection,
         league_highlighted,
@@ -293,8 +292,7 @@ def _(leagues_mapping, market_value_df, mo, utils):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(
-        r"""
+    mo.md(r"""
     <span class="custom-title">MARKET VALUE TRENDS</span>
 
     <div class="ptext">
@@ -312,8 +310,7 @@ def _(mo):
     <b>Visual:</b> Multi-league market value evolution chart (2020-2025 seasons)<br><br>
 
     <b>Methodological Note:</b> While Transfermarkt valuations serve as useful indicators of league development and attractiveness, accuracy limitations exist. Alternative valuation methodologies should be developed for comprehensive financial assessment.<br><br></div>
-    """
-    )
+    """)
     return
 
 
@@ -346,8 +343,7 @@ def _(
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(
-        r"""
+    mo.md(r"""
     <span class="custom-title">COMPETITIVE BALANCE ASSESSMENT</span>
 
     <div class="ptext">League competitiveness and attractiveness correlate strongly with competitive balance—the degree of parity among clubs. Greater balance typically enhances fan engagement through increased outcome uncertainty and more compelling matchups throughout the season.Multiple statistical measures assess competitive balance across both sporting performance (points distribution) and financial resources (market value distribution):<br><br>
@@ -373,8 +369,7 @@ def _(mo):
 
     <b>HHI:</b> Values below 0.15 indicate competitive markets; 0.15-0.25 show moderate concentration; above 0.25 suggest high concentration among top clubs<br><br>
     </div>
-    """
-    )
+    """)
     return
 
 
@@ -471,8 +466,7 @@ def _():
 
 @app.cell
 def _(mo):
-    mo.md(
-        r"""
+    mo.md(r"""
     <span class="custom-title">OPTA POWER RANKINGS</span>
     <div class="ptext">
     The Opta Power Rankings system employs a modified Elo methodology to quantify league strength based on international competitive results. This metric serves as a reliable proxy for assessing relative league quality and global standing through systematic tracking of cross-border match outcomes.<br><br>
@@ -490,8 +484,7 @@ def _(mo):
 
     <br>
     </div>
-    """
-    )
+    """)
     return
 
 
@@ -604,16 +597,16 @@ def _(
         <span class="custom-font">CLUB {type_ranking.value.upper()} POWER RANKING</span>
         """
         )
-    
+
         subtitle_global_pr = mo.md("""
-    
+
         <span class="subtitle-font">OPTA POWER RANKINGS BENCHMARK LEAGUES</span>
-    
+
         """
         )
-             
+
         plot_club = plot_club_rankings(pr_df,clubs_mapping,countries=countries.value,leagues=leagues.value, highlight_league="Pro League",type_ranking=type_ranking.value,  highlight_club=club_highlight.value)
-            
+
         return mo.vstack([power_rankings_selection,\
                    mo.hstack([mo.vstack([title_global_pr,\
                                          subtitle_global_pr],gap=-1,align="start", justify="center"),logos_uaepl_opta],\
@@ -625,8 +618,7 @@ def _(
 
 @app.cell(hide_code=True)
 def _(df, html_table_ranking, mo):
-    mo.md(
-        f"""
+    mo.md(f"""
     <div class="content-layout">
         <div class="left-panel">
             {html_table_ranking(df)}
@@ -644,8 +636,7 @@ def _(df, html_table_ranking, mo):
             </div>
         </div>
     </div>
-    """
-    )
+    """)
     return
 
 
@@ -656,7 +647,6 @@ def _(countries, leagues, mo):
     country_selection = mo.ui.dropdown(countries.value,label="Country", value=countries.value[0]
         )
     type_ranking = mo.ui.dropdown(["Global","Confederation"],label="Type", value="Global")
-
 
     return country_selection, league, type_ranking
 
@@ -673,8 +663,7 @@ def _(country_selection, league, mo, pr_df, type_ranking):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(
-        r"""
+    mo.md(r"""
     <span class="custom-title">DATA</span>
     <div class="ptext">
     The analysis integrates multiple data providers to ensure comprehensive coverage and cross-validation:<br><br>
@@ -688,85 +677,73 @@ def _(mo):
     - <b>Additional Sources:</b> Confederation records and financial disclosures<br><br>
 
      </div>
-    """
-    )
+    """)
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(
-        r"""
+    mo.md(r"""
     <span class="custom-title">ADVANCED METRICS IN DEVELOPMENT</span>
     <div class="ptext">To support comprehensive assessment and forecasting of league development initiatives and competition restructuring, an expanded metrics framework is being implemented. These advanced measures capture multiple dimensions of competitive appeal: competitive balance (uncertainty of outcome), competitive intensity (stakeless matches), match importance, and quality determined by team and player standards.</div>
-    """
-    )
+    """)
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(
-        r"""
+    mo.md(r"""
     <div class="ptext">
     <b>Outcome Uncertainty:</b> Measures the difference in winning probabilities between opposing teams prior to match kickoff. Research demonstrates that uncertainty regarding match winners significantly influences spectator interest and engagement.<br><br>
 
     <b>Stakeless Match Analysis:</b> Quantifies matches where competitive stakes are diminished or absent. A match is classified as weakly stakeless when one team's advancement prospects are unaffected by the result, and strongly stakeless when both teams face no meaningful consequences. Stakes are defined by whether results influence progression to superior tournament stages—indifference occurs when the points gap between a team and the nearest position with different stakes exceeds remaining obtainable points.<br></div>
-    """
-    )
+    """)
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(
-        r"""
+    mo.md(r"""
     <div class="ptext">
         <b>Recurrence Ratio of Top Positions:</b> Tracks variation in team identity occupying top standings across seasons, measuring competitive openness and preventing entrenched hierarchies.<br><br>
 
      <b>Competition for Survival:</b> Quantifies the absolute points gap between teams facing relegation and those achieving safety, measuring the intensity of relegation battles.<br><br>
 
      <b>Herfindahl Index of Competitive Balance (HICB):</b> Industry-standard measure adapted from HHI, calculated as (HHI / (1/N)) × 100, where HHI equals the sum of squared points shares for each club and N represents total teams. This normalized measure enables cross-league comparison regardless of league size.<br></div>
-    """
-    )
+    """)
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(
-        r"""
+    mo.md(r"""
     <div class="ptext">
         <b>Relative Standard Deviation:</b> Measures dispersion in performance metrics relative to the mean, providing scale-independent competitive balance assessment.<br><br>
 
      <b>Tournament Suspense: </b> Captures uncertainty regarding tournament outcomes including relegation battles, qualification for international competitions, and championship races, measuring sustained competitive interest throughout the season.<br><br>
 
      <b>Expected Match Entropy:</b> Quantifies match decisiveness based on information-theoretic uncertainty measures, identifying pivotal encounters that significantly affect tournament outcomes.<br></div>
-    """
-    )
+    """)
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(
-        r"""
+    mo.md(r"""
     <div class="ptext">
-        <b> Match Importance Index:</b>  Building on Schilling's (1994) framework and extended by Lahvička (2015) to account for draws, this measure calculates importance as the probability differential of achieving specific outcomes (championship, European qualification, relegation avoidance) between winning and losing a given match, conditional on historical results. 
+        <b> Match Importance Index:</b>  Building on Schilling's (1994) framework and extended by Lahvička (2015) to account for draws, this measure calculates importance as the probability differential of achieving specific outcomes (championship, European qualification, relegation avoidance) between winning and losing a given match, conditional on historical results.
     <br><br>
 
     These metrics will be systematically implemented, monitored, and utilized for ongoing assessment and forecasting of league development projects, enabling data-driven evaluation of how competition structure modifications influence spectator appeal and competitive dynamics.<br><br>
 
      </div>
-    """
-    )
+    """)
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(
-        r"""
+    mo.md(r"""
     <span class="custom-title">STRATEGIC PRIORITIES</span>
     <div class="ptext">
     <b>Recommended Next Steps</b><br><br>
@@ -781,8 +758,7 @@ def _(mo):
     <b>Policy Impact Assessment:</b> Conduct retrospective analysis evaluating how implemented regulatory policies (squad composition rules, financial regulations, competition format changes) have influenced league competitiveness and attractiveness metrics.<br>
 
     <b>Predictive Policy Modeling:</b> Examine case studies from peer leagues to forecast potential impacts of proposed regulatory changes and structural initiatives, utilizing comparative analysis and the advanced metrics framework to inform evidence-based decision-making on competition restructuring and development projects.<br><br><br></div>
-    """
-    )
+    """)
     return
 
 
@@ -793,13 +769,17 @@ def _():
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""# Setup""")
+    mo.md(r"""
+    # Setup
+    """)
     return
 
 
 @app.cell
 def _(mo):
-    mo.md(r"""## Import Libraries""")
+    mo.md(r"""
+    ## Import Libraries
+    """)
     return
 
 
@@ -812,7 +792,7 @@ def _():
     import logging
     import time
     import os
-    from tqdm import tqdm
+
     from datetime import datetime, timedelta
     import json
     import hashlib
@@ -824,7 +804,7 @@ def _():
 
     import numpy as np
     import matplotlib.pyplot as plt
-    import seaborn as sns
+
     import pandas as pd
 
     import plotly.graph_objects as go
@@ -835,8 +815,6 @@ def _():
 
 
     from plotly.subplots import make_subplots
-    from IPython.display import display
-    from ipywidgets import Output
 
     from pathlib import Path
 
@@ -873,8 +851,7 @@ def _():
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(
-        r"""
+    mo.md(r"""
     <style>
 
     .containercentered {
@@ -945,8 +922,7 @@ def _(mo):
 
     }
     </style>
-    """
-    )
+    """)
     return
 
 
@@ -982,31 +958,41 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""# Load Data""")
+    mo.md(r"""
+    # Load Data
+    """)
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""## Countries, Leagues, Teams Mapping""")
+    mo.md(r"""
+    ## Countries, Leagues, Teams Mapping
+    """)
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""### mappings""")
+    mo.md(r"""
+    ### mappings
+    """)
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""## Transfermarkt""")
+    mo.md(r"""
+    ## Transfermarkt
+    """)
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""### transfer market loadind standings and market value""")
+    mo.md(r"""
+    ### transfer market loadind standings and market value
+    """)
     return
 
 
@@ -1050,13 +1036,17 @@ def _(clubs_logos_df, combined_df, contract_per_club, fuzzy_merge):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""## Sportsmonks""")
+    mo.md(r"""
+    ## Sportsmonks
+    """)
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""### sportsmonks fixtures and leagues""")
+    mo.md(r"""
+    ### sportsmonks fixtures and leagues
+    """)
     return
 
 
@@ -1119,7 +1109,9 @@ def _(leagues_df):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""## Opta""")
+    mo.md(r"""
+    ## Opta
+    """)
     return
 
 
@@ -1170,7 +1162,6 @@ def _(confederations, countries, leagues, pd, pr_df):
 @app.cell
 def _(df, html_table_ranking):
     test_table_html = html_table_ranking(df)
-
     return
 
 
@@ -1192,13 +1183,17 @@ def _():
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""## Other""")
+    mo.md(r"""
+    ## Other
+    """)
     return
 
 
 @app.cell
 def _(mo):
-    mo.md(r"""### contract data from AFC Clas""")
+    mo.md(r"""
+    ### contract data from AFC Clas
+    """)
     return
 
 

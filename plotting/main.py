@@ -1,28 +1,26 @@
-
 import plotly.graph_objects as go
 import plotly.express as px
 import pandas as pd
-import numpy as np
-from typing import List, Dict
+from typing import List
 import marimo as mo
-from plotly.subplots import make_subplots
-from IPython.display import display
-from ipywidgets import Output
 
 import utils.utils as utils
 
 
 logo_urls = {
-"Primeira Liga":"https://cdn.sportmonks.com/images/soccer/leagues/14/462.png",
-"Stars League":"https://cdn.sportmonks.com/images/soccer/leagues/10/938.png",
-"Saudi League":"https://cdn.sportmonks.com/images/soccer/leagues/16/944.png",
-"Pro League":"assets/images/logos/Icon - positive@4x.png",
-"J1 League":"https://cdn.sportmonks.com/images/soccer/leagues/8/968.png",
-"K League 1": "https://cdn.sportmonks.com/images/soccer/leagues/10/1034.png"
+    "Primeira Liga": "https://cdn.sportmonks.com/images/soccer/leagues/14/462.png",
+    "Stars League": "https://cdn.sportmonks.com/images/soccer/leagues/10/938.png",
+    "Saudi League": "https://cdn.sportmonks.com/images/soccer/leagues/16/944.png",
+    "Pro League": "assets/images/logos/Icon - positive@4x.png",
+    "J1 League": "https://cdn.sportmonks.com/images/soccer/leagues/8/968.png",
+    "K League 1": "https://cdn.sportmonks.com/images/soccer/leagues/10/1034.png",
 }
 
-#transfermarkt
-def over_under_performance_plot(filtered_combined_df, x_col="Market_Value_Rank", y_col = "Rank", diff_col= "Diff_Ranks"):
+
+# transfermarkt
+def over_under_performance_plot(
+    filtered_combined_df, x_col="Market_Value_Rank", y_col="Rank", diff_col="Diff_Ranks"
+):
     fig = px.scatter(
         filtered_combined_df,
         x=x_col,
@@ -30,7 +28,7 @@ def over_under_performance_plot(filtered_combined_df, x_col="Market_Value_Rank",
         color=diff_col,
         text="Club_x",
         color_continuous_scale="RdYlGn",  # green = overperforming, red = underperforming
-        #title="Club Performance vs Market Value (Overperforming vs Underperforming)",
+        # title="Club Performance vs Market Value (Overperforming vs Underperforming)",
     )
 
     # Add a diagonal line showing the 'expected performance' line (same rank)
@@ -51,11 +49,10 @@ def over_under_performance_plot(filtered_combined_df, x_col="Market_Value_Rank",
         coloraxis_colorbar=dict(title="Diff Rank"),
         template="plotly_white",
         margin=dict(t=0, l=50, r=50, b=50),
-
     )
 
     fig.update_traces(
-        textposition='top left',   # position relative to marker
+        textposition="top left",  # position relative to marker
         textfont=dict(size=12, color="black"),  # label font style
         marker=dict(size=12, line=dict(width=1, color="grey")),  # marker style
     )
@@ -65,12 +62,12 @@ def over_under_performance_plot(filtered_combined_df, x_col="Market_Value_Rank",
     return fig
 
 
+def over_under_performance_highlight(club_combined_df, selected_club, clubs_mapping):
+    # selected_club = clubs_drop.value  # e.g. "Sporting"
+    club_combined_df = club_combined_df[
+        club_combined_df.Season.isin(sorted(club_combined_df.Season.unique())[:-1])
+    ]
 
-def over_under_performance_highlight(club_combined_df, selected_club,clubs_mapping):
-
-    #selected_club = clubs_drop.value  # e.g. "Sporting"
-    club_combined_df = club_combined_df[club_combined_df.Season.isin(sorted(club_combined_df.Season.unique())[:-1])]
-    
     # Make sure season is sortable numeric
     club_combined_df["Season_Year"] = (
         club_combined_df["Season"].astype(str).str.split("/").str[0].astype(int)
@@ -79,17 +76,23 @@ def over_under_performance_highlight(club_combined_df, selected_club,clubs_mappi
     # Sort
     club_combined_df_sorted = club_combined_df.sort_values(["Club_x", "Season_Year"])
 
-    #club = club_combined_df_sorted[club_combined_df_sorted.Club_x==selected_club].Club_x.iloc[0]
+    # club = club_combined_df_sorted[club_combined_df_sorted.Club_x==selected_club].Club_x.iloc[0]
 
-    mapped_club = utils.get_mapped_entity(clubs_mapping,entity =selected_club, source_from="transfermarkt",source_to="standard",col_name="name",col_type="club")
-    
-    highlight_color = utils.get_club_color(clubs_mapping,entity_name=mapped_club)
+    mapped_club = utils.get_mapped_entity(
+        clubs_mapping,
+        entity=selected_club,
+        source_from="transfermarkt",
+        source_to="standard",
+        col_name="name",
+        col_type="club",
+    )
+
+    highlight_color = utils.get_club_color(clubs_mapping, entity_name=mapped_club)
 
     # Create empty figure
     fig3 = go.Figure()
 
-    
-    grey_color = "#D3D3D3"       # light grey
+    grey_color = "#D3D3D3"  # light grey
 
     # Loop through clubs to create one line per club
     for club, df_club in club_combined_df_sorted.groupby("Club_x"):
@@ -125,13 +128,11 @@ def over_under_performance_highlight(club_combined_df, selected_club,clubs_mappi
         yaxis_title="Diff Rank (Positive = Overperforming)",
         xaxis_title="Season",
         showlegend=False,
-        #title=f"Club Over/Underperformance Across Seasons (Highlight: {selected_club})",
+        # title=f"Club Over/Underperformance Across Seasons (Highlight: {selected_club})",
         title_font=dict(size=18),
         margin=dict(t=0, l=50, r=50, b=50),
     )
-    fig3.update_xaxes(
-    type="category"
-)
+    fig3.update_xaxes(type="category")
     return fig3
 
 
@@ -143,25 +144,29 @@ def plot_competition_country_bars_highlight_line(
     value_col: str = "appearances",
     highlight_country: str = None,
     add_line: bool = True,
-    season_gap: float = 1.5,   # 👈 spacing between season clusters
-    
+    season_gap: float = 1.5,  # 👈 spacing between season clusters
 ):
     """
     Grouped bars per country per season for a given competition,
     optionally highlighting one country and adding a connecting line.
     """
 
-    assert value_col in ["appearances", "nr_teams", "points","avg_per_stage_points_per_team", "avg_appearances_per_team"], \
-        "value_col must be one of ['appearances', 'nr_teams', 'points']"
+    assert value_col in [
+        "appearances",
+        "nr_teams",
+        "points",
+        "avg_per_stage_points_per_team",
+        "avg_appearances_per_team",
+    ], "value_col must be one of ['appearances', 'nr_teams', 'points']"
 
-    country_color_map = utils.get_country_color_map(country_mappings,"sportsmonks")
+    country_color_map = utils.get_country_color_map(country_mappings, "sportsmonks")
 
     # --- Filter data ---
     df_filtered = df[
         (df["competition_name"] == competition)
-        & (df["country"].isin(countries_selected)) & (df.season_name.isin(sorted(df.season_name.unique())[:-1]))
+        & (df["country"].isin(countries_selected))
+        & (df.season_name.isin(sorted(df.season_name.unique())[:-1]))
     ].copy()
- 
 
     # Ensure ordered categorical seasons
     df_filtered["season_name"] = pd.Categorical(
@@ -171,7 +176,9 @@ def plot_competition_country_bars_highlight_line(
     )
 
     # Base numeric positions for seasons with spacing factor
-    df_filtered["x_pos"] = df_filtered["season_name"].cat.codes.astype(float) * season_gap
+    df_filtered["x_pos"] = (
+        df_filtered["season_name"].cat.codes.astype(float) * season_gap
+    )
 
     # --- Compute per-country offsets for grouping ---
     countries_in_plot = list(df_filtered["country"].unique())
@@ -191,8 +198,8 @@ def plot_competition_country_bars_highlight_line(
 
     for country in countries_in_plot:
         df_c = df_filtered[df_filtered["country"] == country]
-        #color = px.colors.qualitative.Set2[countries_in_plot.index(country) % 8]
-        color = country_color_map.get(country,"#fff")
+        # color = px.colors.qualitative.Set2[countries_in_plot.index(country) % 8]
+        color = country_color_map.get(country, "#fff")
 
         # Logic: if a highlight exists, grey out others
         if highlight_country:
@@ -211,15 +218,17 @@ def plot_competition_country_bars_highlight_line(
                 width=bar_width,
                 marker_color=marker_color,
                 opacity=opacity,
-                hovertemplate=f"<b>{country}</b><br>Season: %{df_c["x_final"]}<br>{value_col}: %{df_c[value_col]}<extra></extra>",
+                hovertemplate=f"<b>{country}</b><br>Season: %{df_c['x_final']}<br>{value_col}: %{df_c[value_col]}<extra></extra>",
             )
         )
 
     # --- Add line for highlighted country ---
     if add_line and highlight_country:
-        df_h = df_filtered[df_filtered["country"] == highlight_country].sort_values("season_name")
-        #color = px.colors.qualitative.Set2[countries_in_plot.index(highlight_country) % 8]
-        color = country_color_map.get(country,"#fff")
+        df_h = df_filtered[df_filtered["country"] == highlight_country].sort_values(
+            "season_name"
+        )
+        # color = px.colors.qualitative.Set2[countries_in_plot.index(highlight_country) % 8]
+        color = country_color_map.get(country, "#fff")
 
         fig.add_trace(
             go.Scatter(
@@ -229,7 +238,7 @@ def plot_competition_country_bars_highlight_line(
                 name=f"{highlight_country} trend",
                 line=dict(color=color, width=3),
                 marker=dict(color=color, size=8),
-                hovertemplate=f"<b>{highlight_country}</b><br>Season: %{df_h["x_final"]}<br>{value_col}: %{df_h[value_col]}<extra></extra>",
+                hovertemplate=f"<b>{highlight_country}</b><br>Season: %{df_h['x_final']}<br>{value_col}: %{df_h[value_col]}<extra></extra>",
                 showlegend=False,
             )
         )
@@ -240,7 +249,7 @@ def plot_competition_country_bars_highlight_line(
 
     fig.update_layout(
         template="plotly_white",
-        #title=f"{competition} — {value_col.replace('_', ' ').title()} per Country per Season",
+        # title=f"{competition} — {value_col.replace('_', ' ').title()} per Country per Season",
         title=None,
         xaxis=dict(
             tickmode="array",
@@ -258,31 +267,34 @@ def plot_competition_country_bars_highlight_line(
     return fig
 
 
-
-def plot_leagues_market_value(df: pd.DataFrame, leagues_mapping: pd.DataFrame, league_selections: List = [], highlight_league: str = None, agg: str = "Total"):
-
+def plot_leagues_market_value(
+    df: pd.DataFrame,
+    leagues_mapping: pd.DataFrame,
+    league_selections: List = [],
+    highlight_league: str = None,
+    agg: str = "Total",
+):
     source = "opta"
 
-    leagues_color_map = utils.get_league_color_map(leagues_mapping,source)
-    leagues_name_map = utils.get_mapping_dict(leagues_mapping, "transfermarkt", source, "league", "name")
-
-    
+    leagues_color_map = utils.get_league_color_map(leagues_mapping, source)
+    leagues_name_map = utils.get_mapping_dict(
+        leagues_mapping, "transfermarkt", source, "league", "name"
+    )
 
     if league_selections:
+        df = df[df.League.isin(league_selections)]
 
-       df =  df[df.League.isin(league_selections)]
+        df["League"] = df["League"].replace(leagues_name_map)
 
-       df["League"] = df["League"].replace(leagues_name_map)
-
-     
-    assert agg.lower() in ["total", "average"], \
+    assert agg.lower() in ["total", "average"], (
         "value_col must be one of ['total','average']"
+    )
     # Sort by date for correct line continuity
     if agg.lower() == "total":
         y_value = "total_market_value"
     else:
         y_value = "average_market_value"
-    
+
     df = df.sort_values("Season")
 
     # Base Plot
@@ -292,36 +304,32 @@ def plot_leagues_market_value(df: pd.DataFrame, leagues_mapping: pd.DataFrame, l
         y=y_value,
         color="League",
         markers=True,
-        hover_data=["League","Season",y_value],
-        #color_discrete_sequence=px.colors.qualitative.Set2,
-        color_discrete_map = leagues_color_map
+        hover_data=["League", "Season", y_value],
+        # color_discrete_sequence=px.colors.qualitative.Set2,
+        color_discrete_map=leagues_color_map,
     )
 
     # Reverse Y-axis (rank 1 at top)
-    #fig.update_yaxes(autorange="reversed")
+    # fig.update_yaxes(autorange="reversed")
 
     # 🔹 Highlight selected league
     if highlight_league:
         for trace in fig.data:
             if trace.name == highlight_league:
-                trace.update(
-                    line=dict(width=4),
-                    marker=dict(size=10),
-                    opacity=1.0
-                )
+                trace.update(line=dict(width=4), marker=dict(size=10), opacity=1.0)
             else:
                 trace.update(
                     line=dict(width=1.5, color="lightgrey"),
                     marker=dict(size=6, color="lightgrey"),
-                    opacity=0.4
+                    opacity=0.4,
                 )
 
     # 🔹 Determine latest rank for each competition
     latest_ranks = (
         df.sort_values("Season")
-          .groupby("League")
-          .last()[y_value]
-          .sort_values(ascending=False)
+        .groupby("League")
+        .last()[y_value]
+        .sort_values(ascending=False)
     )
 
     # 🔹 Reorder traces and rename legend entries with rank prefixes
@@ -331,7 +339,7 @@ def plot_leagues_market_value(df: pd.DataFrame, leagues_mapping: pd.DataFrame, l
             if trace.name == comp:
                 formatted_value = human_format(rank)
                 trace.name = f"{comp} - {formatted_value}"
-                #trace.name = f"{comp} - {rank:,.0f}"
+                # trace.name = f"{comp} - {rank:,.0f}"
                 ordered_traces.append(trace)
                 break
     fig.data = tuple(ordered_traces)
@@ -342,64 +350,65 @@ def plot_leagues_market_value(df: pd.DataFrame, leagues_mapping: pd.DataFrame, l
         yaxis_title="Market Value",
         xaxis_title=None,
         hovermode="closest",
-        legend_title=f"{y_value.replace("_"," ").title()}",
+        legend_title=f"{y_value.replace('_', ' ').title()}",
         legend=dict(
-            traceorder="normal",   # keep custom order
-            orientation="v",       # vertical
+            traceorder="normal",  # keep custom order
+            orientation="v",  # vertical
             yanchor="top",
             y=1,
             xanchor="left",
-            x=1.02,                # push to right of plot
+            x=1.02,  # push to right of plot
             bgcolor="rgba(255,255,255,0.8)",
             bordercolor="lightgray",
-            borderwidth=1
+            borderwidth=1,
         ),
         title_font=dict(size=18),
         margin=dict(t=0, l=10, r=200, b=50),
     )
 
     fig.update_yaxes(
-    title="Market Value",
-
-)
+        title="Market Value",
+    )
     return fig
 
 
 def human_format(num, symbol="€"):
     """Format a number as human-readable currency, e.g. €1.2B."""
     if num >= 1e9:
-        return f"{symbol}{num/1e9:.1f} B"
+        return f"{symbol}{num / 1e9:.1f} B"
     elif num >= 1e6:
-        return f"{symbol}{num/1e6:.0f} M"
+        return f"{symbol}{num / 1e6:.0f} M"
     elif num >= 1e3:
-        return f"{symbol}{num/1e3:.0f} K"
+        return f"{symbol}{num / 1e3:.0f} K"
     else:
         return f"{symbol}{num:.0f}"
 
 
-
-
-def plot_competitive_measures(df: pd.DataFrame, leagues_mapping,league_selections: List = [],season_selections:List = [], highlight_league: str = None, measure: str = "Gini Points" ):
-
+def plot_competitive_measures(
+    df: pd.DataFrame,
+    leagues_mapping,
+    league_selections: List = [],
+    season_selections: List = [],
+    highlight_league: str = None,
+    measure: str = "Gini Points",
+):
     source = "opta"
 
-    leagues_color_map = utils.get_league_color_map(leagues_mapping,source)
-    leagues_name_map = utils.get_mapping_dict(leagues_mapping, "transfermarkt", source, "league", "name")
+    leagues_color_map = utils.get_league_color_map(leagues_mapping, source)
+    leagues_name_map = utils.get_mapping_dict(
+        leagues_mapping, "transfermarkt", source, "league", "name"
+    )
 
-
-
-    
     if league_selections:
-
-       df =  df[df.League.isin(league_selections)]
-       df["League"] = df["League"].replace(leagues_name_map)
+        df = df[df.League.isin(league_selections)]
+        df["League"] = df["League"].replace(leagues_name_map)
 
     if season_selections:
+        df = df[df.Season.isin(season_selections)]
 
-        df =  df[df.Season.isin(season_selections)]
-
-     
-    assert measure in ["Gini Points", "Gini Value" ,"HHI Points", "HHI Value"], "value_col must be one of ['Gini', 'HHI']"
+    assert measure in ["Gini Points", "Gini Value", "HHI Points", "HHI Value"], (
+        "value_col must be one of ['Gini', 'HHI']"
+    )
     # Sort by date for correct line continuity
     if measure == "Gini Value":
         y_value = "gini_value"
@@ -410,7 +419,7 @@ def plot_competitive_measures(df: pd.DataFrame, leagues_mapping,league_selection
         y_value = "hhi_value"
     elif measure == "HHI Points":
         y_value = "hhi_points"
-    
+
     df = df.sort_values("Season")
 
     # Base Plot
@@ -420,36 +429,32 @@ def plot_competitive_measures(df: pd.DataFrame, leagues_mapping,league_selection
         y=y_value,
         color="League",
         markers=True,
-        hover_data=["League","Season",y_value],
+        hover_data=["League", "Season", y_value],
         color_discrete_map=leagues_color_map,
-        #color_discrete_sequence=px.colors.qualitative.Set2,
+        # color_discrete_sequence=px.colors.qualitative.Set2,
     )
 
     # Reverse Y-axis (rank 1 at top)
-    #fig.update_yaxes(autorange="reversed")
+    # fig.update_yaxes(autorange="reversed")
 
     # 🔹 Highlight selected league
     if highlight_league:
         for trace in fig.data:
             if trace.name == highlight_league:
-                trace.update(
-                    line=dict(width=4),
-                    marker=dict(size=10),
-                    opacity=1.0
-                )
+                trace.update(line=dict(width=4), marker=dict(size=10), opacity=1.0)
             else:
                 trace.update(
                     line=dict(width=1.5, color="lightgrey"),
                     marker=dict(size=6, color="lightgrey"),
-                    opacity=0.4
+                    opacity=0.4,
                 )
 
     # 🔹 Determine latest rank for each competition
     latest_ranks = (
         df.sort_values("Season")
-          .groupby("League")
-          .last()[y_value]
-          .sort_values(ascending=False)
+        .groupby("League")
+        .last()[y_value]
+        .sort_values(ascending=False)
     )
 
     # 🔹 Reorder traces and rename legend entries with rank prefixes
@@ -460,9 +465,9 @@ def plot_competitive_measures(df: pd.DataFrame, leagues_mapping,league_selection
             if trace.name == comp:
                 formatted_value = human_format(rank)
                 trace.name = f"{counter}. {comp} - {rank}"
-                #trace.name = f"{comp} - {rank:,.0f}"
+                # trace.name = f"{comp} - {rank:,.0f}"
                 ordered_traces.append(trace)
-                counter=counter+1
+                counter = counter + 1
                 break
     fig.data = tuple(ordered_traces)
 
@@ -474,37 +479,41 @@ def plot_competitive_measures(df: pd.DataFrame, leagues_mapping,league_selection
         hovermode="closest",
         legend_title=f"{measure}",
         legend=dict(
-            traceorder="normal",   # keep custom order
-            orientation="v",       # vertical
+            traceorder="normal",  # keep custom order
+            orientation="v",  # vertical
             yanchor="top",
             y=1,
             xanchor="left",
-            x=1.02,                # push to right of plot
+            x=1.02,  # push to right of plot
             bgcolor="rgba(255,255,255,0.8)",
             bordercolor="lightgray",
-            borderwidth=1
+            borderwidth=1,
         ),
         title_font=dict(size=18),
         margin=dict(t=0, l=10, r=200, b=50),
     )
-    fig.update_xaxes(
-    type="category"
-)
+    fig.update_xaxes(type="category")
     return fig
 
 
 def competitive_balance_plot(
-    df, 
-    league_selections, 
-    season_selections, 
-    highlight_league, 
+    df,
+    league_selections,
+    season_selections,
+    highlight_league,
     measure,
     uaepl_logo,
-    leagues_mapping
-            ):
-      
-    gini_points_plot = plot_competitive_measures(df,leagues_mapping,league_selections=league_selections.value, season_selections=season_selections.value,highlight_league=highlight_league.value, measure=measure.value )
-    
+    leagues_mapping,
+):
+    gini_points_plot = plot_competitive_measures(
+        df,
+        leagues_mapping,
+        league_selections=league_selections.value,
+        season_selections=season_selections.value,
+        highlight_league=highlight_league.value,
+        measure=measure.value,
+    )
+
     measure_dropdown = measure
     measure = measure.value
 
@@ -516,42 +525,80 @@ def competitive_balance_plot(
         subtitle_part = "POINTS CONCENTRATION"
     elif (measure.split(" ")[0] == "HHI") & (measure.split(" ")[1] == "Value"):
         subtitle_part = "MARKET VALUE CONCENTRATION"
-    
-    logo_uaepl = mo.hstack([uaepl_logo,], align="center", justify="center")
-    
-    title_competitive = mo.md(f"""<span class="custom-font">COMPETITIVE BALANCE ACROSS SEASONS</span>""")
-    
-    subtitle_competitive  = mo.md(f"""<span class="subtitle-font">{subtitle_part} FOR BENCHMARKING LEAGUES</span>""")
+
+    logo_uaepl = mo.hstack(
+        [
+            uaepl_logo,
+        ],
+        align="center",
+        justify="center",
+    )
+
+    title_competitive = mo.md(
+        f"""<span class="custom-font">COMPETITIVE BALANCE ACROSS SEASONS</span>"""
+    )
+
+    subtitle_competitive = mo.md(
+        f"""<span class="subtitle-font">{subtitle_part} FOR BENCHMARKING LEAGUES</span>"""
+    )
 
     filters = mo.vstack(
-        [mo.hstack([league_selections,season_selections,highlight_league,measure_dropdown],justify="center"),
-               mo.vstack(
-                   [mo.hstack(
-                       [mo.vstack(
-                           [title_competitive,subtitle_competitive],gap=-1,align="start", justify="center"),logo_uaepl], align="center", gap=8),gini_points_plot])])
-    
+        [
+            mo.hstack(
+                [
+                    league_selections,
+                    season_selections,
+                    highlight_league,
+                    measure_dropdown,
+                ],
+                justify="center",
+            ),
+            mo.vstack(
+                [
+                    mo.hstack(
+                        [
+                            mo.vstack(
+                                [title_competitive, subtitle_competitive],
+                                gap=-1,
+                                align="start",
+                                justify="center",
+                            ),
+                            logo_uaepl,
+                        ],
+                        align="center",
+                        gap=8,
+                    ),
+                    gini_points_plot,
+                ]
+            ),
+        ]
+    )
+
     return filters
 
 
-
-def plot_gini_hhi_quadrants(df: pd.DataFrame, leagues_mapping, leagues_selection: List = [], seasons_selection: List = [], highlight_league: str = None,measure="Points"):
-
+def plot_gini_hhi_quadrants(
+    df: pd.DataFrame,
+    leagues_mapping,
+    leagues_selection: List = [],
+    seasons_selection: List = [],
+    highlight_league: str = None,
+    measure="Points",
+):
     source = "opta"
 
-    leagues_color_map = utils.get_league_color_map(leagues_mapping,source)
-    leagues_name_map = utils.get_mapping_dict(leagues_mapping, "transfermarkt", source, "league", "name")
-
-
+    leagues_color_map = utils.get_league_color_map(leagues_mapping, source)
+    leagues_name_map = utils.get_mapping_dict(
+        leagues_mapping, "transfermarkt", source, "league", "name"
+    )
 
     if leagues_selection.value:
-        
         df = df[df.League.isin(leagues_selection.value)]
 
         df["League"] = df["League"].replace(leagues_name_map)
 
     if seasons_selection.value:
-        df = df[df.Season==seasons_selection.value]
-
+        df = df[df.Season == seasons_selection.value]
 
     if measure == "Points":
         gini = "gini_points"
@@ -559,7 +606,7 @@ def plot_gini_hhi_quadrants(df: pd.DataFrame, leagues_mapping, leagues_selection
     if measure == "Value":
         gini = "gini_value"
         hhi = "hhi_value"
-    
+
     # 1️⃣ Compute league averages
     df_avg = df.groupby("League", as_index=False)[[gini, hhi]].mean()
 
@@ -571,24 +618,64 @@ def plot_gini_hhi_quadrants(df: pd.DataFrame, leagues_mapping, leagues_selection
     fig = go.Figure()
 
     # 5️⃣ Add background quadrants (use domain to guarantee fill)
-    x_min, x_max = 0, df[gini].max()*1.1
-    y_min, y_max = 0, df[hhi].max()*1.15
+    x_min, x_max = 0, df[gini].max() * 1.1
+    y_min, y_max = 0, df[hhi].max() * 1.15
 
     # 5️⃣ Add background quadrants (shaded areas)
-    fig.add_shape(type="rect", x0=x_min, x1=mean_gini, y0=y_min, y1=mean_hhi,
-                  fillcolor="rgba(152,251,152,0.15)", line_width=0) #blue
-    fig.add_shape(type="rect", x0=mean_gini, x1=x_max, y0=y_min, y1=mean_hhi,
-                  fillcolor="rgba(255,228,181,0.15)", line_width=0)
-    fig.add_shape(type="rect", x0=x_min, x1=mean_gini, y0=mean_hhi, y1=y_max,
-                  fillcolor="rgba(173,216,230,0.15)", line_width=0) #green
-    fig.add_shape(type="rect", x0=mean_gini, x1=x_max, y0=mean_hhi, y1=y_max,
-                  fillcolor="rgba(250,128,114,0.15)", line_width=0)
+    fig.add_shape(
+        type="rect",
+        x0=x_min,
+        x1=mean_gini,
+        y0=y_min,
+        y1=mean_hhi,
+        fillcolor="rgba(152,251,152,0.15)",
+        line_width=0,
+    )  # blue
+    fig.add_shape(
+        type="rect",
+        x0=mean_gini,
+        x1=x_max,
+        y0=y_min,
+        y1=mean_hhi,
+        fillcolor="rgba(255,228,181,0.15)",
+        line_width=0,
+    )
+    fig.add_shape(
+        type="rect",
+        x0=x_min,
+        x1=mean_gini,
+        y0=mean_hhi,
+        y1=y_max,
+        fillcolor="rgba(173,216,230,0.15)",
+        line_width=0,
+    )  # green
+    fig.add_shape(
+        type="rect",
+        x0=mean_gini,
+        x1=x_max,
+        y0=mean_hhi,
+        y1=y_max,
+        fillcolor="rgba(250,128,114,0.15)",
+        line_width=0,
+    )
 
     # 6️⃣ Add quadrant reference lines
-    fig.add_shape(type="line", x0=mean_gini, x1=mean_gini, y0=y_min, y1=y_max,
-                  line=dict(color="grey", dash="dash"))
-    fig.add_shape(type="line", x0=x_min, x1=x_max, y0=mean_hhi, y1=mean_hhi,
-                  line=dict(color="grey", dash="dash"))
+    fig.add_shape(
+        type="line",
+        x0=mean_gini,
+        x1=mean_gini,
+        y0=y_min,
+        y1=y_max,
+        line=dict(color="grey", dash="dash"),
+    )
+    fig.add_shape(
+        type="line",
+        x0=x_min,
+        x1=x_max,
+        y0=mean_hhi,
+        y1=mean_hhi,
+        line=dict(color="grey", dash="dash"),
+    )
 
     # 7️⃣ Plot points per league with consistent colors
     for _, row in df_avg.iterrows():
@@ -597,15 +684,22 @@ def plot_gini_hhi_quadrants(df: pd.DataFrame, leagues_mapping, leagues_selection
         size = 16 if league == highlight_league else 12
         opacity = 1.0 if league == highlight_league else 0.9
 
-        fig.add_trace(go.Scatter(
-            x=[row[gini]],
-            y=[row[hhi]],
-            mode="markers+text",
-            text=[league],
-            textposition="top center",
-            marker=dict(size=size, color=color, line=dict(width=1, color="white"), opacity=opacity),
-            name=league
-        ))
+        fig.add_trace(
+            go.Scatter(
+                x=[row[gini]],
+                y=[row[hhi]],
+                mode="markers+text",
+                text=[league],
+                textposition="top center",
+                marker=dict(
+                    size=size,
+                    color=color,
+                    line=dict(width=1, color="white"),
+                    opacity=opacity,
+                ),
+                name=league,
+            )
+        )
 
     # 8️⃣ Axis ranges — ensures fills extend fully
     fig.update_xaxes(range=[x_min, x_max])
@@ -614,11 +708,19 @@ def plot_gini_hhi_quadrants(df: pd.DataFrame, leagues_mapping, leagues_selection
     # 9️⃣ Layout & axis formatting
     fig.update_layout(
         template="plotly_white",
-        #title=dict(text="League Competitive Balance — Gini vs HHI", x=0.5, font=dict(size=18)),
-        xaxis=dict(title="Gini Coefficient (Inequality)", tickformat=".3f", showgrid=True),
+        # title=dict(text="League Competitive Balance — Gini vs HHI", x=0.5, font=dict(size=18)),
+        xaxis=dict(
+            title="Gini Coefficient (Inequality)", tickformat=".3f", showgrid=True
+        ),
         yaxis=dict(title="HHI (Concentration)", tickformat=".3f", showgrid=True),
         hovermode="closest",
-        legend=dict(title="Leagues", orientation="v", x=1.05, y=1, bgcolor="rgba(255,255,255,0.8)"),
+        legend=dict(
+            title="Leagues",
+            orientation="v",
+            x=1.05,
+            y=1,
+            bgcolor="rgba(255,255,255,0.8)",
+        ),
         margin=dict(l=80, r=150, t=10, b=50),
     )
 
@@ -627,38 +729,58 @@ def plot_gini_hhi_quadrants(df: pd.DataFrame, leagues_mapping, leagues_selection
         ("Lower Inequality<br>Lower Concentration", 0.00, 0.0),
         ("Higher Inequality<br>Lower Concentration", 1, 0.0),
         ("Lower Inequality<br>Higher Concentration", 0.0, 1),
-        ("Higher Inequality<br>Higher Concentration", 1, 1)
+        ("Higher Inequality<br>Higher Concentration", 1, 1),
     ]
 
     for text, x_pos, y_pos in labels:
         fig.add_annotation(
-            xref="x domain", yref="y domain",
-            x=x_pos, y=y_pos,
+            xref="x domain",
+            yref="y domain",
+            x=x_pos,
+            y=y_pos,
             text=text,
             showarrow=False,
-            font=dict(size=12, color="rgba(0,0,0,0.25)")  # 👈 semi-transparent label
+            font=dict(size=12, color="rgba(0,0,0,0.25)"),  # 👈 semi-transparent label
         )
 
     return fig
 
 
-
-def plot_global_league_rankings(df: pd.DataFrame,leagues_mapping, countries: List = [], leagues: List = [], highlight_league: str = None):
-
-
+def plot_global_league_rankings(
+    df: pd.DataFrame,
+    leagues_mapping,
+    countries: List = [],
+    leagues: List = [],
+    highlight_league: str = None,
+):
     source = "opta"
 
-    leagues_color_map = utils.get_league_color_map(leagues_mapping,source)
-    leagues_name_map = utils.get_mapping_dict(leagues_mapping, "transfermarkt", source, "league", "name")
+    leagues_color_map = utils.get_league_color_map(leagues_mapping, source)
+    leagues_name_map = utils.get_mapping_dict(
+        leagues_mapping, "transfermarkt", source, "league", "name"
+    )
 
-    df = df[(df.country.isin(countries)) &(df.competitionName.isin(leagues))]
+    df = df[(df.country.isin(countries)) & (df.competitionName.isin(leagues))]
 
     df["competitionName"] = df["competitionName"].replace(leagues_name_map)
 
-
-    df = df.groupby(['confederationUuid','leagueUuid', 'countryUuid', 'rankingDate','competitionId', 'competitionName', 'country']).agg({"leagueConfederationRank":"min","leagueGlobalRank":"min"}).reset_index()
+    df = (
+        df.groupby(
+            [
+                "confederationUuid",
+                "leagueUuid",
+                "countryUuid",
+                "rankingDate",
+                "competitionId",
+                "competitionName",
+                "country",
+            ]
+        )
+        .agg({"leagueConfederationRank": "min", "leagueGlobalRank": "min"})
+        .reset_index()
+    )
     df["rankingDate"] = pd.to_datetime(df.rankingDate)
-    
+
     # Sort by date for correct line continuity
     df = df.sort_values("rankingDate")
 
@@ -670,8 +792,8 @@ def plot_global_league_rankings(df: pd.DataFrame,leagues_mapping, countries: Lis
         color="competitionName",
         markers=True,
         hover_data=["country", "leagueConfederationRank", "leagueGlobalRank"],
-        #color_discrete_sequence=px.colors.qualitative.Set2,
-        color_discrete_map=leagues_color_map
+        # color_discrete_sequence=px.colors.qualitative.Set2,
+        color_discrete_map=leagues_color_map,
     )
 
     # Reverse Y-axis (rank 1 at top)
@@ -681,24 +803,20 @@ def plot_global_league_rankings(df: pd.DataFrame,leagues_mapping, countries: Lis
     if highlight_league:
         for trace in fig.data:
             if trace.name == highlight_league:
-                trace.update(
-                    line=dict(width=4),
-                    marker=dict(size=10),
-                    opacity=1.0
-                )
+                trace.update(line=dict(width=4), marker=dict(size=10), opacity=1.0)
             else:
                 trace.update(
                     line=dict(width=1.5, color="lightgrey"),
                     marker=dict(size=6, color="lightgrey"),
-                    opacity=0.4
+                    opacity=0.4,
                 )
 
     # 🔹 Determine latest rank for each competition
     latest_ranks = (
         df.sort_values("rankingDate")
-          .groupby("competitionName")
-          .last()["leagueGlobalRank"]
-          .sort_values()
+        .groupby("competitionName")
+        .last()["leagueGlobalRank"]
+        .sort_values()
     )
 
     # 🔹 Reorder traces and rename legend entries with rank prefixes
@@ -719,15 +837,15 @@ def plot_global_league_rankings(df: pd.DataFrame,leagues_mapping, countries: Lis
         hovermode="closest",
         legend_title="Latest Global Rank",
         legend=dict(
-            traceorder="normal",   # keep custom order
-            orientation="v",       # vertical
+            traceorder="normal",  # keep custom order
+            orientation="v",  # vertical
             yanchor="top",
             y=1,
             xanchor="left",
-            x=1.02,                # push to right of plot
+            x=1.02,  # push to right of plot
             bgcolor="rgba(255,255,255,0.8)",
             bordercolor="lightgray",
-            borderwidth=1
+            borderwidth=1,
         ),
         title_font=dict(size=18),
         margin=dict(t=0, l=10, r=200, b=50),
@@ -736,21 +854,40 @@ def plot_global_league_rankings(df: pd.DataFrame,leagues_mapping, countries: Lis
     return fig
 
 
-
-def plot_confederation_league_rankings(df: pd.DataFrame, leagues_mapping, countries: List = [], leagues: List = [], highlight_league: str = None, confederations: List = ["7yck0z0f9rlpeyatanjc1ylzp"]):
-
-
+def plot_confederation_league_rankings(
+    df: pd.DataFrame,
+    leagues_mapping,
+    countries: List = [],
+    leagues: List = [],
+    highlight_league: str = None,
+    confederations: List = ["7yck0z0f9rlpeyatanjc1ylzp"],
+):
     source = "opta"
 
-    leagues_color_map = utils.get_league_color_map(leagues_mapping,source)
-    leagues_name_map = utils.get_mapping_dict(leagues_mapping, "transfermarkt", source, "league", "name")
+    leagues_color_map = utils.get_league_color_map(leagues_mapping, source)
+    leagues_name_map = utils.get_mapping_dict(
+        leagues_mapping, "transfermarkt", source, "league", "name"
+    )
 
-    df = df[(df.country.isin(countries)) &(df.competitionName.isin(leagues))]
+    df = df[(df.country.isin(countries)) & (df.competitionName.isin(leagues))]
 
     df["competitionName"] = df["competitionName"].replace(leagues_name_map)
 
-    
-    df = df.groupby(['confederationUuid','leagueUuid', 'countryUuid', 'rankingDate','competitionId', 'competitionName', 'country']).agg({"leagueConfederationRank":"min","leagueGlobalRank":"min"}).reset_index()
+    df = (
+        df.groupby(
+            [
+                "confederationUuid",
+                "leagueUuid",
+                "countryUuid",
+                "rankingDate",
+                "competitionId",
+                "competitionName",
+                "country",
+            ]
+        )
+        .agg({"leagueConfederationRank": "min", "leagueGlobalRank": "min"})
+        .reset_index()
+    )
     df["rankingDate"] = pd.to_datetime(df.rankingDate)
 
     df = df[df.confederationUuid.isin(confederations)]
@@ -766,8 +903,8 @@ def plot_confederation_league_rankings(df: pd.DataFrame, leagues_mapping, countr
         color="competitionName",
         markers=True,
         hover_data=["country", "leagueConfederationRank", "leagueGlobalRank"],
-        #color_discrete_sequence=px.colors.qualitative.Set2,
-        color_discrete_map=leagues_color_map
+        # color_discrete_sequence=px.colors.qualitative.Set2,
+        color_discrete_map=leagues_color_map,
     )
 
     # Reverse Y-axis so rank 1 is at the top
@@ -778,24 +915,20 @@ def plot_confederation_league_rankings(df: pd.DataFrame, leagues_mapping, countr
         for trace in fig.data:
             league_name = trace.name
             if league_name == highlight_league:
-                trace.update(
-                    line=dict(width=4),
-                    marker=dict(size=10),
-                    opacity=1.0
-                )
+                trace.update(line=dict(width=4), marker=dict(size=10), opacity=1.0)
             else:
                 trace.update(
                     line=dict(width=1.5, color="lightgrey"),
                     marker=dict(size=6, color="lightgrey"),
-                    opacity=0.4
+                    opacity=0.4,
                 )
 
     # 🔹 Determine latest rank for each competition
     latest_ranks = (
         df.sort_values("rankingDate")
-          .groupby("competitionName")
-          .last()["leagueConfederationRank"]
-          .sort_values()
+        .groupby("competitionName")
+        .last()["leagueConfederationRank"]
+        .sort_values()
     )
 
     # 🔹 Reorder traces and rename them with rank prefix
@@ -817,14 +950,14 @@ def plot_confederation_league_rankings(df: pd.DataFrame, leagues_mapping, countr
         legend_title="Latest Confederation Rank",
         legend=dict(
             traceorder="normal",  # respect the custom trace order
-            orientation="v",      # vertical
+            orientation="v",  # vertical
             yanchor="top",
             y=1,
             xanchor="left",
-            x=1.02,               # move to the right
+            x=1.02,  # move to the right
             bgcolor="rgba(255,255,255,0.8)",
             bordercolor="lightgray",
-            borderwidth=1
+            borderwidth=1,
         ),
         title_font=dict(size=18),
         margin=dict(t=0, l=10, r=200, b=50),
@@ -832,16 +965,22 @@ def plot_confederation_league_rankings(df: pd.DataFrame, leagues_mapping, countr
 
     return fig
 
-def plot_club_rankings(df: pd.DataFrame, club_mappings: pd.DataFrame, countries: List = [], leagues: List = [], highlight_league: str = None, highlight_club:str = None, type_ranking:str = "Global"):
 
-    
+def plot_club_rankings(
+    df: pd.DataFrame,
+    club_mappings: pd.DataFrame,
+    countries: List = [],
+    leagues: List = [],
+    highlight_league: str = None,
+    highlight_club: str = None,
+    type_ranking: str = "Global",
+):
     source = "opta"
-   
-    #clubs_name_map = utils.get_mapping_dict(club_mappings, "opta", source, "club", "name")
-    clubs_color_map = utils.get_club_color_map(club_mappings,source)
 
+    # clubs_name_map = utils.get_mapping_dict(club_mappings, "opta", source, "club", "name")
+    clubs_color_map = utils.get_club_color_map(club_mappings, source)
 
-    #df["contestantClubName"]=df.contestantClubName.replace(clubs_name_map)
+    # df["contestantClubName"]=df.contestantClubName.replace(clubs_name_map)
 
     if type_ranking == "Global":
         ranking = "currentGlobalRank"
@@ -850,13 +989,26 @@ def plot_club_rankings(df: pd.DataFrame, club_mappings: pd.DataFrame, countries:
         ranking = "currentConfederationRank"
         title_part = "Confederation"
 
-        
-    df = df[(df.country.isin(countries)) &(df.competitionName==highlight_league)]
+    df = df[(df.country.isin(countries)) & (df.competitionName == highlight_league)]
 
-
-    df = df.groupby(['confederationUuid','leagueUuid', 'countryUuid', 'rankingDate','competitionId', 'competitionName', 'country','contestantClubName']).agg({"currentConfederationRank":"min","currentGlobalRank":"min"}).reset_index()
+    df = (
+        df.groupby(
+            [
+                "confederationUuid",
+                "leagueUuid",
+                "countryUuid",
+                "rankingDate",
+                "competitionId",
+                "competitionName",
+                "country",
+                "contestantClubName",
+            ]
+        )
+        .agg({"currentConfederationRank": "min", "currentGlobalRank": "min"})
+        .reset_index()
+    )
     df["rankingDate"] = pd.to_datetime(df.rankingDate)
-    
+
     # Sort by date for correct line continuity
     df = df.sort_values("rankingDate")
 
@@ -878,24 +1030,20 @@ def plot_club_rankings(df: pd.DataFrame, club_mappings: pd.DataFrame, countries:
     if highlight_club:
         for trace in fig.data:
             if trace.name == highlight_club:
-                trace.update(
-                    line=dict(width=4),
-                    marker=dict(size=10),
-                    opacity=1.0
-                )
+                trace.update(line=dict(width=4), marker=dict(size=10), opacity=1.0)
             else:
                 trace.update(
                     line=dict(width=1.5, color="lightgrey"),
                     marker=dict(size=6, color="lightgrey"),
-                    opacity=0.4
+                    opacity=0.4,
                 )
 
     # 🔹 Determine latest rank for each competition
     latest_ranks = (
         df.sort_values("rankingDate")
-          .groupby("contestantClubName")
-          .last()[ranking]
-          .sort_values()
+        .groupby("contestantClubName")
+        .last()[ranking]
+        .sort_values()
     )
 
     # 🔹 Reorder traces and rename legend entries with rank prefixes
@@ -916,15 +1064,15 @@ def plot_club_rankings(df: pd.DataFrame, club_mappings: pd.DataFrame, countries:
         hovermode="closest",
         legend_title=f"Club {title_part} Rank",
         legend=dict(
-            traceorder="normal",   # keep custom order
-            orientation="v",       # vertical
+            traceorder="normal",  # keep custom order
+            orientation="v",  # vertical
             yanchor="top",
             y=1,
             xanchor="left",
-            x=1.02,                # push to right of plot
+            x=1.02,  # push to right of plot
             bgcolor="rgba(255,255,255,0.8)",
             bordercolor="lightgray",
-            borderwidth=1
+            borderwidth=1,
         ),
         title_font=dict(size=18),
         margin=dict(t=0, l=10, r=200, b=50),
@@ -934,18 +1082,28 @@ def plot_club_rankings(df: pd.DataFrame, club_mappings: pd.DataFrame, countries:
 
 
 def plot_global_league_rankings_faceted(
-    df: pd.DataFrame, 
-    countries: list = [], 
-    leagues: list = [], 
-    highlight_league: str = None
+    df: pd.DataFrame,
+    countries: list = [],
+    leagues: list = [],
+    highlight_league: str = None,
 ):
     # Filter
     df = df[(df.country.isin(countries)) & (df.competitionName.isin(leagues))]
 
     # Aggregate
     df = (
-        df.groupby(['confederationUuid','leagueUuid', 'countryUuid', 'rankingDate','competitionId', 'competitionName', 'country'])
-        .agg({"leagueConfederationRank":"min","leagueGlobalRank":"min"})
+        df.groupby(
+            [
+                "confederationUuid",
+                "leagueUuid",
+                "countryUuid",
+                "rankingDate",
+                "competitionId",
+                "competitionName",
+                "country",
+            ]
+        )
+        .agg({"leagueConfederationRank": "min", "leagueGlobalRank": "min"})
         .reset_index()
     )
 
@@ -994,26 +1152,31 @@ def plot_global_league_rankings_faceted_highlight(
     leagues_mapping,
     countries: list = [],
     leagues: list = [],
-    facet_wrap: int = 3
-  # 👈 new argument: {leagueName: logoURL}
+    facet_wrap: int = 3,
+    # 👈 new argument: {leagueName: logoURL}
 ):
-    
     source = "opta"
-   
-    #clubs_name_map = utils.get_mapping_dict(club_mappings, "opta", source, "club", "name")
-    league_colors = utils.get_league_color_map(leagues_mapping,source)
-    logo_urls = utils.get_league_logo_map(leagues_mapping,source)
 
+    # clubs_name_map = utils.get_mapping_dict(club_mappings, "opta", source, "club", "name")
+    league_colors = utils.get_league_color_map(leagues_mapping, source)
+    logo_urls = utils.get_league_logo_map(leagues_mapping, source)
 
-    #df["contestantClubName"]=df.contestantClubName.replace(clubs_name_map)
-    
+    # df["contestantClubName"]=df.contestantClubName.replace(clubs_name_map)
+
     # --- 1️⃣ Filter & aggregate ---
     df = df[(df.country.isin(countries)) & (df.competitionName.isin(leagues))]
     df = (
-        df.groupby([
-            "confederationUuid","leagueUuid","countryUuid","rankingDate",
-            "competitionId","competitionName","country"
-        ])
+        df.groupby(
+            [
+                "confederationUuid",
+                "leagueUuid",
+                "countryUuid",
+                "rankingDate",
+                "competitionId",
+                "competitionName",
+                "country",
+            ]
+        )
         .agg({"leagueConfederationRank": "min", "leagueGlobalRank": "min"})
         .reset_index()
     )
@@ -1023,16 +1186,18 @@ def plot_global_league_rankings_faceted_highlight(
     # --- 2️⃣ Compute latest rank per league for ordering ---
     latest_rank = (
         df.sort_values("rankingDate")
-          .groupby("competitionName")
-          .last()["leagueGlobalRank"]
-          .sort_values()
+        .groupby("competitionName")
+        .last()["leagueGlobalRank"]
+        .sort_values()
     )
     ordered_leagues = latest_rank.index.tolist()
 
     # --- 3️⃣ Default color palette ---
     if league_colors is None:
         palette = px.colors.qualitative.Set2
-        league_colors = {lg: palette[i % len(palette)] for i, lg in enumerate(ordered_leagues)}
+        league_colors = {
+            lg: palette[i % len(palette)] for i, lg in enumerate(ordered_leagues)
+        }
 
     # --- 4️⃣ Build cross-facet dataframe ---
     dfs = []
@@ -1045,7 +1210,9 @@ def plot_global_league_rankings_faceted_highlight(
         dfs.append(temp)
 
     df_facet = pd.concat(dfs, ignore_index=True)
-    df_facet["facetLeague"] = pd.Categorical(df_facet["facetLeague"], categories=ordered_leagues, ordered=True)
+    df_facet["facetLeague"] = pd.Categorical(
+        df_facet["facetLeague"], categories=ordered_leagues, ordered=True
+    )
 
     # --- 5️⃣ Plot faceted chart ---
     fig = px.line(
@@ -1056,7 +1223,12 @@ def plot_global_league_rankings_faceted_highlight(
         facet_col="facetLeague",
         facet_col_wrap=facet_wrap,
         line_group="competitionName",
-        hover_data=["competitionName", "country", "leagueConfederationRank", "leagueGlobalRank"],
+        hover_data=[
+            "competitionName",
+            "country",
+            "leagueConfederationRank",
+            "leagueGlobalRank",
+        ],
         color_discrete_map="identity",
     )
 
@@ -1064,11 +1236,17 @@ def plot_global_league_rankings_faceted_highlight(
     for trace in fig.data:
         league_name = trace.name
         if league_name in df_facet["competitionName"].unique():
-            color_val = df_facet.loc[df_facet["competitionName"] == league_name, "color"].iloc[0]
-            width = 4 if any(
-                (df_facet["competitionName"] == league_name)
-                & (df_facet["is_highlight"])
-            ) else 1.5
+            color_val = df_facet.loc[
+                df_facet["competitionName"] == league_name, "color"
+            ].iloc[0]
+            width = (
+                4
+                if any(
+                    (df_facet["competitionName"] == league_name)
+                    & (df_facet["is_highlight"])
+                )
+                else 1.5
+            )
             trace.update(line=dict(color=color_val, width=width), opacity=1.0)
 
     # --- 7️⃣ Update facet titles with rank ---
@@ -1087,12 +1265,12 @@ def plot_global_league_rankings_faceted_highlight(
                 fig.add_layout_image(
                     dict(
                         source=logo_urls[league_name],
-                        x=ann.x + 0.09,     # adjust horizontal offset
-                        y=ann.y + 0.02,     # adjust vertical offset
+                        x=ann.x + 0.09,  # adjust horizontal offset
+                        y=ann.y + 0.02,  # adjust vertical offset
                         xref="paper",
                         yref="paper",
-                        sizex=0.03,         # logo width (relative)
-                        sizey=0.05,         # logo height (relative)
+                        sizex=0.03,  # logo width (relative)
+                        sizey=0.05,  # logo height (relative)
                         xanchor="right",
                         yanchor="middle",
                         layer="above",
@@ -1199,9 +1377,9 @@ def render_html_table(
             if col in row:
                 score += row[col]
         if score > 0:
-            return "background-color:#eaf7ec;"   # light green
+            return "background-color:#eaf7ec;"  # light green
         elif score < 0:
-            return "background-color:#fdecea;"   # light red
+            return "background-color:#fdecea;"  # light red
         else:
             return "background-color:#f5f5f5;"
 
@@ -1214,7 +1392,11 @@ def render_html_table(
             val = row[col]
             if col == logo_col:
                 # Render image tag for logos
-                val = f"<img src='{val}' style='height:{20 if compact else 28}px;'>" if isinstance(val, str) else "—"
+                val = (
+                    f"<img src='{val}' style='height:{20 if compact else 28}px;'>"
+                    if isinstance(val, str)
+                    else "—"
+                )
             cells += f"<td>{val}</td>"
         rows_html += f"<tr style='{style}'>{cells}</tr>\n"
 
@@ -1222,11 +1404,11 @@ def render_html_table(
     table_html = f"""
     {css}
     <div class="table-wrapper">
-    {'<h3 style="font-family:Arial;margin:4px 0;">' + title + '</h3>' if title else ''}
+    {'<h3 style="font-family:Arial;margin:4px 0;">' + title + "</h3>" if title else ""}
     <table>
       <thead>
         <tr>
-          {''.join(f"<th>{c}</th>" for c in df.columns)}
+          {"".join(f"<th>{c}</th>" for c in df.columns)}
         </tr>
       </thead>
       <tbody>
@@ -1238,23 +1420,21 @@ def render_html_table(
 
     return mo.md(table_html)
 
-
     ######
 
+
 def html_table_ranking(df):
-
-
     # --- 1️⃣ Compute rank changes ---
     summary = (
         df.sort_values("rankingDate")
-          .groupby(["competitionName", "country"])
-          .agg(
-              first_conf=("leagueConfederationRank", "first"),
-              last_conf=("leagueConfederationRank", "last"),
-              first_global=("leagueGlobalRank", "first"),
-              last_global=("leagueGlobalRank", "last"),
-          )
-          .reset_index()
+        .groupby(["competitionName", "country"])
+        .agg(
+            first_conf=("leagueConfederationRank", "first"),
+            last_conf=("leagueConfederationRank", "last"),
+            first_global=("leagueGlobalRank", "first"),
+            last_global=("leagueGlobalRank", "last"),
+        )
+        .reset_index()
     )
 
     summary["diff_conf"] = summary["first_conf"] - summary["last_conf"]
@@ -1291,17 +1471,17 @@ def html_table_ranking(df):
         bg = row_color(row["diff_global"])
         rows += f"""
         <tr style='background-color:;'>
-            <td style='text-align:left;'>{logo_html(row['competitionName'])}</td>
-            <td style='text-align:left;'><b>{row['competitionName']}</b></td>
+            <td style='text-align:left;'>{logo_html(row["competitionName"])}</td>
+            <td style='text-align:left;'><b>{row["competitionName"]}</b></td>
 
-            <td style='text-align:center;'><b>{row['last_global']}</b> {arrow(row['diff_global'])}
-                ({abs(row['diff_global'])})
-            <td style='text-align:center;'><b>{row['last_conf']}</b> {arrow(row['diff_conf'])}
-                ({abs(row['diff_conf'])})
+            <td style='text-align:center;'><b>{row["last_global"]}</b> {arrow(row["diff_global"])}
+                ({abs(row["diff_global"])})
+            <td style='text-align:center;'><b>{row["last_conf"]}</b> {arrow(row["diff_conf"])}
+                ({abs(row["diff_conf"])})
             </td>
         </tr>
         """
-    #, {abs(row['pct_global']):.1f}%
+    # , {abs(row['pct_global']):.1f}%
     # --- wrap in full table ---
     html_table = f"""
     <style>
@@ -1367,56 +1547,61 @@ def html_table_ranking(df):
     return mo.md(html_table)
 
 
-def plot_scatter_value(df, x='totalCompensation', y='Points', category='Club_x', logo_col='Logo_URL'):
-    
+def plot_scatter_value(
+    df, x="totalCompensation", y="Points", category="Club_x", logo_col="Logo_URL"
+):
     # First create a Plotly Express scatter with trendline to get regression
-    fig_temp = px.scatter(df, x=x, y=y, trendline='ols')
-    
+    fig_temp = px.scatter(df, x=x, y=y, trendline="ols")
+
     # Extract R-squared value
     results = px.get_trendline_results(fig_temp)
     r_squared = results.iloc[0]["px_fit_results"].rsquared
-    
+
     # Extract trendline data
     trendline = fig_temp.data[1]
-    
+
     # Create new figure with Graph Objects
     fig = go.Figure()
-    
+
     # Add trendline
-    fig.add_trace(go.Scatter(
-        x=trendline.x,
-        y=trendline.y,
-        mode='lines',
-        name=f'Trendline (R² = {r_squared:.3f})',
-        line=dict(color='rgba(255, 0, 0, 0.5)', dash='dash')
-    ))
-    
+    fig.add_trace(
+        go.Scatter(
+            x=trendline.x,
+            y=trendline.y,
+            mode="lines",
+            name=f"Trendline (R² = {r_squared:.3f})",
+            line=dict(color="rgba(255, 0, 0, 0.5)", dash="dash"),
+        )
+    )
+
     # Add invisible scatter trace
-    fig.add_trace(go.Scatter(
-        x=df[x],
-        y=df[y],
-        mode='markers',
-        text=df[category],
-        textposition='top center',
-        marker=dict(opacity=0, size=10),
-        #hovertemplate=f'<b>%{df[category]}</b><br>{x}: %{{x}}<br>{y}: %{{y}}<extra></extra>',
-        showlegend=False
-    ))
-    
+    fig.add_trace(
+        go.Scatter(
+            x=df[x],
+            y=df[y],
+            mode="markers",
+            text=df[category],
+            textposition="top center",
+            marker=dict(opacity=0, size=10),
+            # hovertemplate=f'<b>%{df[category]}</b><br>{x}: %{{x}}<br>{y}: %{{y}}<extra></extra>',
+            showlegend=False,
+        )
+    )
+
     # Calculate logo size
     x_range = df[x].max() - df[x].min()
     y_range = df[y].max() - df[y].min()
     logo_size_x = 0.08 * x_range
     logo_size_y = 0.08 * y_range
-    
+
     # Add logos with CORS proxy for problematic URLs
     for i, row in df.iterrows():
         logo_url = row[logo_col]
-        
+
         # Use CORS proxy for AWS S3 URLs
-        if 'uae-proleague.s3' in logo_url:
-            logo_url = f'https://corsproxy.io/?{logo_url}'
-        
+        if "uae-proleague.s3" in logo_url:
+            logo_url = f"https://corsproxy.io/?{logo_url}"
+
         fig.add_layout_image(
             dict(
                 source=logo_url,
@@ -1428,33 +1613,35 @@ def plot_scatter_value(df, x='totalCompensation', y='Points', category='Club_x',
                 sizey=logo_size_y,
                 xanchor="center",
                 yanchor="middle",
-                layer="above"
+                layer="above",
             )
         )
-    
+
     # Update layout
     fig.update_layout(
-        #title=f'{category} {y} vs {x}',
+        # title=f'{category} {y} vs {x}',
         title=None,
         xaxis_title=x,
         yaxis_title=y,
-
-        hovermode='closest',
+        hovermode="closest",
         template="plotly_white",
         annotations=[
             dict(
-                text=f'R² = {r_squared:.3f}',
-                xref='paper', yref='paper',
-                x=0.05, y=0.95,
+                text=f"R² = {r_squared:.3f}",
+                xref="paper",
+                yref="paper",
+                x=0.05,
+                y=0.95,
                 showarrow=False,
                 font=dict(size=14),
-                bgcolor='rgba(255, 255, 255, 0.8)',
-                bordercolor='black',
-                borderwidth=1
+                bgcolor="rgba(255, 255, 255, 0.8)",
+                bordercolor="black",
+                borderwidth=1,
             )
-        ]
+        ],
     )
-    
+
     fig._r_squared = r_squared
-    
+
     return fig
+
