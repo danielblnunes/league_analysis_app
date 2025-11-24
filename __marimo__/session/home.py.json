@@ -1,0 +1,170 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.17.7"
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "14f37a5397f4fdee5ed190453399e2fa",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-nav-menu data-items='[{&quot;label&quot;:&quot;&lt;span class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&gt;&lt;span class=&#92;&quot;paragraph&#92;&quot;&gt;Home&lt;/span&gt;&lt;/span&gt;&quot;,&quot;href&quot;:&quot;/&quot;,&quot;description&quot;:null},{&quot;label&quot;:&quot;&lt;span class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&gt;&lt;span class=&#92;&quot;paragraph&#92;&quot;&gt;League Benchmarking&lt;/span&gt;&lt;/span&gt;&quot;,&quot;href&quot;:&quot;/league-performance&quot;,&quot;description&quot;:null},{&quot;label&quot;:&quot;&lt;span class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&gt;&lt;span class=&#92;&quot;paragraph&#92;&quot;&gt;Policy Impact Analysis&lt;/span&gt;&lt;/span&gt;&quot;,&quot;href&quot;:&quot;/analysis&quot;,&quot;description&quot;:null},{&quot;label&quot;:&quot;&lt;span class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&gt;&lt;span class=&#92;&quot;paragraph&#92;&quot;&gt;Participation Analysis&lt;/span&gt;&lt;/span&gt;&quot;,&quot;href&quot;:&quot;/participation&quot;,&quot;description&quot;:null}]' data-orientation='&quot;horizontal&quot;'></marimo-nav-menu>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "4c46e2dbb0ed7bad75248c8001256b2a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><br></span>\n<span class=\"paragraph\"><span style=\"justify-items: center\"><div><img src='./@file/117656-86660-9kpG9ddz.png' style='width: 190px;height: 120px;border-radius: 4px' /></div></span></span>\n<h1 id=\"uae-pro-league-technical-development-framework\">UAE PRO LEAGUE TECHNICAL DEVELOPMENT FRAMEWORK</h1>\n<div class=\"ptext\">\nComprehensive analytical framework for evaluating league competitiveness, attractiveness, and performance outcomes through data-driven insights and policy impact assessment.\n</div>\n\n<span class=\"paragraph\"><br><hr style=\"border: 1px solid #e0e0e0; margin: 2em 0;\"><br></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "561280fa8d7f29e92ffdcea5890b0fa2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"objectives-of-technical-development\">\ud83c\udfaf OBJECTIVES OF TECHNICAL DEVELOPMENT</h2>\n<div class=\"ptext\">\nThe technical development strategy focuses on two primary objectives that drive league enhancement and national team competitiveness:\n</div>\n\n<span class=\"paragraph\"><br></span>\n<div style=\"background-color: #f0f7ff; padding: 1.5em; border-left: 4px solid #213C76; margin: 1.5em 0; border-radius: 4px;\">\n\n<b style=\"color: #213C76; font-size: 15px;\">1. League Enhancement</b><br>\n\u2022 Enhance the league's <b>competitiveness</b> and <b>attractiveness</b><br>\n\u2022 Improve club results in <b>international competitions</b><br>\n\u2022 Strengthen the league's regional and global positioning<br><br>\n\n<b style=\"color: #213C76; font-size: 15px;\">2. National Team Development</b><br>\n\u2022 Strengthen and expand meaningful <b>competitive opportunities</b><br>\n\u2022 Develop players eligible for <b>national team selection</b><br>\n\u2022 Create pathways for talent progression and exposure<br>\n</div>\n\n<span class=\"paragraph\"><br></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "056ff8b343c1e136dd287e2ac356fa7e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"key-areas-of-focus\">\ud83d\udd0d KEY AREAS OF FOCUS</h2>\n<div class=\"ptext\">\nThree strategic pillars underpin the technical development approach, each addressing critical components of league quality and player development:\n</div>\n\n<span class=\"paragraph\"><br></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "7141054fc244a82b78a2a2bfcb61ae1b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5em; margin: 1.5em 0;\">\n\n<div style=\"background-color: #ffffff; padding: 1.5em; border: 2px solid #213C76; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);\">\n<h3 style=\"color: #213C76; margin-top: 0;\">\u26bd Game Quality</h3>\n<div class=\"ptext\">\nEvaluating competitive standards across league matches through:<br><br>\n\u2022 Match intensity and tempo<br>\n\u2022 Tactical sophistication<br>\n\u2022 Technical execution levels<br>\n\u2022 Entertainment value metrics<br>\n</div>\n</div>\n\n<div style=\"background-color: #ffffff; padding: 1.5em; border: 2px solid #213C76; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);\">\n<h3 style=\"color: #213C76; margin-top: 0;\">\ud83d\udc65 Player Quality</h3>\n<div class=\"ptext\">\nAssessing technical and tactical caliber of participants:<br><br>\n\u2022 Technical proficiency standards<br>\n\u2022 Tactical awareness and execution<br>\n\u2022 Physical and athletic capabilities<br>\n\u2022 Decision-making quality<br>\n</div>\n</div>\n\n<div style=\"background-color: #ffffff; padding: 1.5em; border: 2px solid #213C76; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);\">\n<h3 style=\"color: #213C76; margin-top: 0;\">\ud83c\udf93 Coaching Excellence</h3>\n<div class=\"ptext\">\nExamining expertise and developmental impact:<br><br>\n\u2022 Coaching credentials and licenses<br>\n\u2022 Tactical innovation and adaptability<br>\n\u2022 Player development outcomes<br>\n\u2022 Technical staff capabilities<br>\n</div>\n</div>\n\n</div>\n\n<span class=\"paragraph\"><br></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "d55d12fde0e7d059d62ea9610b218923",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><br><hr style=\"border: 2px solid #213C76; margin: 3em 0;\"><br></span>\n<h2 id=\"evaluation-of-implemented-and-proposed-policies\">\ud83d\udcca EVALUATION OF IMPLEMENTED AND PROPOSED POLICIES</h2>\n<div class=\"ptext\">\nSystematic assessment of policy interventions through comprehensive metrics tracking competitive balance, performance outcomes, and developmental impact.\n</div>\n\n<span class=\"paragraph\"><br></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "41cfcfdf71af5439d586883a377181d5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"areas-and-metrics-reviewed\">\ud83d\udcc8 Areas and Metrics Reviewed</h3>\n<span class=\"paragraph\"><br></span>\n<div style=\"background-color: #fff9e6; padding: 1.5em; border-left: 4px solid #c1ae79; margin: 1.5em 0; border-radius: 4px;\">\n\n<b style=\"color: #213C76; font-size: 15px;\">League Competitiveness and Attractiveness</b><br><br>\n\n<b>Competitive Balance Metrics:</b><br>\n\u2022 <b>Gini Coefficient</b>: Measures inequality in points/resource distribution<br>\n\u2022 <b>Herfindahl-Hirschman Index (HHI)</b>: Quantifies market concentration<br>\n\u2022 <b>Match Importance Indices</b>: Tracks significance of individual matches<br>\n\u2022 <b>Tournament Suspense</b>: Measures outcome uncertainty throughout season<br><br>\n\n<b>Commercial and Market Indicators:</b><br>\n\u2022 Fan engagement and attendance metrics<br>\n\u2022 Commercial revenue streams<br>\n\u2022 Aggregated club market valuations<br>\n\u2022 Media rights and broadcast reach<br>\n</div>\n\n<span class=\"paragraph\"><br></span>\n<div style=\"background-color: #f0f7ff; padding: 1.5em; border-left: 4px solid #213C76; margin: 1.5em 0; border-radius: 4px;\">\n\n<b style=\"color: #213C76; font-size: 15px;\">Club Performance Internationally</b><br><br>\n\n<b>AFC Competition Results:</b><br>\n\u2022 AFC Champions League progression and success rates<br>\n\u2022 Stage advancement metrics and points accumulated<br>\n\u2022 Head-to-head records against regional peers<br><br>\n\n<b>Global Rankings:</b><br>\n\u2022 <b>Opta Power Rankings</b>: Confederation and global league standings<br>\n\u2022 Club-level rankings within AFC and worldwide<br>\n\u2022 Temporal evolution and ranking trajectories<br>\n</div>\n\n<span class=\"paragraph\"><br></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "f4b65933ea7f0dc637294749816454e5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"policies-implemented\">\u2705 Policies Implemented</h3>\n<div class=\"ptext\">\nRecent policy interventions designed to optimize squad composition, enhance competitive balance, and strengthen youth development pathways:\n</div>\n\n<span class=\"paragraph\"><br></span>\n<div style=\"background-color: #e8f5e9; padding: 1.5em; border-left: 4px solid #4caf50; margin: 1.5em 0; border-radius: 4px;\">\n\n<b style=\"color: #213C76;\">1. Squad Size Reduction</b><br>\n\u2022 From <b>30 players</b> to <b>25 players</b> (2023/24 season)<br>\n\u2022 Objective: Streamline rosters, increase player utilization efficiency<br><br>\n\n<b style=\"color: #213C76;\">2. Foreign Player Quota Adjustment</b><br>\n\u2022 Increased from <b>4</b> to <b>5 foreign players</b> (2022/23 season)<br>\n\u2022 Reallocation of quotas for foreign, resident, and local players<br>\n\u2022 Objective: Balance competitive quality with national player development<br><br>\n\n<b style=\"color: #213C76;\">3. Youth Development Age Expansion</b><br>\n\u2022 Change from <b>U21</b> to <b>U23</b> eligibility (2024/25 season)<br>\n\u2022 Objective: Expand development opportunities for emerging national talent<br><br>\n\n<b style=\"color: #213C76;\">4. Goalkeeper Residency Rule</b><br>\n\u2022 Residents allowed as goalkeepers (2024/25 season)<br>\n\u2022 Objective: Increase goalkeeper diversity and competition<br>\n</div>\n\n<span class=\"paragraph\"><br></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "84b30537377288b4ed4078ab58c9a5d0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"policy-topics-under-consideration\">\ud83d\udd2c Policy Topics Under Consideration</h3>\n<div class=\"ptext\">\nAdvanced structural reforms being evaluated for potential implementation to enhance player quality and competitive standards:\n</div>\n\n<span class=\"paragraph\"><br></span>\n<div style=\"background-color: #fff3e0; padding: 1.5em; border-left: 4px solid #ff9800; margin: 1.5em 0; border-radius: 4px;\">\n\n<b style=\"color: #213C76; font-size: 15px;\">Competition Format Restructuring</b><br><br>\n\n<b>Structural Modifications:</b><br>\n\u2022 Optimal competition formats for club and player development<br>\n\u2022 Season length and fixture density optimization<br>\n\u2022 Playoff and tournament structure alternatives<br><br>\n\n<b>B Team Integration:</b><br>\n\u2022 Evaluation of B Teams in competition pyramid<br>\n\u2022 Assessment of developmental impact on player quality<br>\n\u2022 Analysis of pathways from academy to first team<br>\n\u2022 Competitive exposure for emerging talents<br><br>\n\n<b>Quota Policy Refinement:</b><br>\n\u2022 Effects on national team player pool depth and quality<br>\n\u2022 Balance between recruitment and development pathways<br>\n\u2022 Impact on player progression and opportunity<br>\n\u2022 Optimization for both short-term competitiveness and long-term development<br>\n</div>\n\n<span class=\"paragraph\"><br></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "023748f10ada7d8e5528c4071893d619",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><br><hr style=\"border: 2px solid #213C76; margin: 3em 0;\"><br></span>\n<h2 id=\"key-analytical-questions\">\u2753 KEY ANALYTICAL QUESTIONS</h2>\n<div class=\"ptext\">\nCritical research questions driving the analytical framework and informing evidence-based policy recommendations:\n</div>\n\n<span class=\"paragraph\"><br></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "2ac9c0bf1b56cbba8140512da007f49f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><div style=\"background-color: #f3e5f5; padding: 1.5em; border-left: 4px solid #9c27b0; margin: 1.5em 0; border-radius: 4px;\">\n\n<b style=\"color: #213C76; font-size: 15px;\">1. League Structure Impact on National Team Talent Pool</b><br><br>\n\n<i>Research Question:</i><br>\nWhich specific league structures and mechanisms have impacted the pool and pathways for national team-relevant talent?<br><br>\n\n<b>Sub-questions:</b><br>\n\u2022 To what extent have local and resident player opportunities expanded within a competitive environment?<br>\n\u2022 How have changes to competition structures affected the football development pyramid?<br>\n\u2022 What is the relationship between league competitiveness and national team player quality?<br>\n\u2022 Are development pathways producing sufficient depth in the national team pool?<br>\n</div>\n\n<span class=\"paragraph\"><br></span>\n<div style=\"background-color: #e1f5fe; padding: 1.5em; border-left: 4px solid #03a9f4; margin: 1.5em 0; border-radius: 4px;\">\n\n<b style=\"color: #213C76; font-size: 15px;\">2. Player Quality Assessment Methodology</b><br><br>\n\n<i>Research Question:</i><br>\nWhat methods have proven effective in evaluating player quality across local, foreign, and resident groups?<br><br>\n\n<b>Considerations:</b><br>\n\u2022 How do we account for varying playing backgrounds and career stages?<br>\n\u2022 What metrics best capture technical, tactical, physical, and mental qualities?<br>\n\u2022 How can we differentiate between individual quality and team context effects?<br>\n\u2022 What benchmarks should be used for international comparisons?<br>\n</div>\n\n<span class=\"paragraph\"><br></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "87ce7727ea180e49c49b4ef6cb7fc2e7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><br><hr style=\"border: 2px solid #213C76; margin: 3em 0;\"><br></span>\n<h2 id=\"analytical-reports\">\ud83d\udcc1 ANALYTICAL REPORTS</h2>\n<div class=\"ptext\">\nExplore comprehensive analytical reports addressing specific aspects of league performance, policy impact, and competitive benchmarking:\n</div>\n\n<span class=\"paragraph\"><br></span>\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5em; margin: 1.5em 0;\">\n\n<div style=\"background-color: #ffffff; padding: 1.5em; border: 2px solid #213C76; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s;\">\n<h3 style=\"color: #213C76; margin-top: 0;\">\ud83d\udcca Participation Analysis</h3>\n<div class=\"ptext\">\nComprehensive analysis of player participation patterns across nationality, age groups, and positions.<br><br>\n<a href=\"/participation\" style=\"color: #213C76; text-decoration: none; font-weight: bold;\">\u2192 View Report</a>\n</div>\n</div>\n\n<div style=\"background-color: #ffffff; padding: 1.5em; border: 2px solid #213C76; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s;\">\n<h3 style=\"color: #213C76; margin-top: 0;\">\ud83c\udfaf Policy Impact Analysis</h3>\n<div class=\"ptext\">\nStatistical evaluation of implemented policies on participation, competitiveness, and performance outcomes.<br><br>\n<a href=\"/analysis\" style=\"color: #213C76; text-decoration: none; font-weight: bold;\">\u2192 View Report</a>\n</div>\n</div>\n\n<div style=\"background-color: #ffffff; padding: 1.5em; border: 2px solid #213C76; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s;\">\n<h3 style=\"color: #213C76; margin-top: 0;\">\ud83c\udfc6 League Benchmarking</h3>\n<div class=\"ptext\">\nComparative assessment against regional peer leagues using power rankings, competitive balance, and performance metrics.<br><br>\n<a href=\"/league-performance\" style=\"color: #213C76; text-decoration: none; font-weight: bold;\">\u2192 View Report</a>\n</div>\n</div>\n\n</div>\n\n<span class=\"paragraph\"><br><br></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    }
+  ]
+}

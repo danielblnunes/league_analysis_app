@@ -344,3 +344,39 @@ def show_color_map(color_dict, title="Color Map Preview", bar_height=0.9,bargap=
         bargap=bargap,
     )
     return fig.show()
+
+
+def normalize_season(value, sep="/"):
+    """
+    Normalize season formats:
+    - 2024 → '2024/2025'
+    - '2024/2025' → '2024/2025'
+    - '2024-2025' → '2024/2025'
+
+    Parameters
+    ----------
+    value : int or str
+    sep : str
+        Output separator
+
+    Returns
+    -------
+    str
+    """
+    if isinstance(value, int):
+        return f"{value}{sep}{value + 1}"
+
+    if isinstance(value, str):
+        # match "2024/2025" or "2024-2025"
+        match = re.match(r"(\d{4})[/-](\d{4})", value)
+        if match:
+            y1 = match.group(1)
+            y2 = match.group(2)
+            return f"{y1}{sep}{y2}"
+
+        # match only one year
+        if value.isdigit():
+            year = int(value)
+            return f"{year}{sep}{year + 1}"
+
+    raise ValueError(f"Cannot parse season value: {value}")

@@ -3,6 +3,7 @@ import plotly.express as px
 import pandas as pd
 from typing import List
 import marimo as mo
+import numpy as np
 
 import utils.utils as utils
 
@@ -55,7 +56,17 @@ def over_under_performance_plot(
         textposition="top left",  # position relative to marker
         textfont=dict(size=12, color="black"),  # label font style
         marker=dict(size=12, line=dict(width=1, color="grey")),  # marker style
+        hovertemplate=(
+            "<b>%{customdata[0]}</b><br>"
+            "Market Value Rank: %{x}<br>"
+            "League Rank: %{y}<br>"
+            "Rank Difference: %{customdata[1]}<br>"
+            "<extra></extra>"
+        ),
+        customdata=filtered_combined_df[["Club_x", diff_col]].values, 
     )
+
+   
     fig.update_yaxes(autorange="reversed")
     fig.update_xaxes(autorange="reversed")
 
@@ -63,20 +74,19 @@ def over_under_performance_plot(
 
 
 def over_under_performance_highlight(club_combined_df, selected_club, clubs_mapping):
-    # selected_club = clubs_drop.value  # e.g. "Sporting"
+
+    # Remove last season
     club_combined_df = club_combined_df[
         club_combined_df.Season.isin(sorted(club_combined_df.Season.unique())[:-1])
     ]
 
-    # Make sure season is sortable numeric
+    # Create sortable numeric year
     club_combined_df["Season_Year"] = (
         club_combined_df["Season"].astype(str).str.split("/").str[0].astype(int)
     )
 
     # Sort
     club_combined_df_sorted = club_combined_df.sort_values(["Club_x", "Season_Year"])
-
-    # club = club_combined_df_sorted[club_combined_df_sorted.Club_x==selected_club].Club_x.iloc[0]
 
     mapped_club = utils.get_mapped_entity(
         clubs_mapping,
@@ -89,14 +99,16 @@ def over_under_performance_highlight(club_combined_df, selected_club, clubs_mapp
 
     highlight_color = utils.get_club_color(clubs_mapping, entity_name=mapped_club)
 
-    # Create empty figure
     fig3 = go.Figure()
 
-    grey_color = "#D3D3D3"  # light grey
+    grey_color = "#D3D3D3"
 
-    # Loop through clubs to create one line per club
+    # --- Add lines ---
     for club, df_club in club_combined_df_sorted.groupby("Club_x"):
         is_selected = club == selected_club
+
+        color_for_trace = highlight_color if is_selected else grey_color
+
         fig3.add_trace(
             go.Scatter(
                 x=df_club["Season_Year"],
@@ -104,36 +116,69 @@ def over_under_performance_highlight(club_combined_df, selected_club, clubs_mapp
                 mode="lines+markers",
                 name=club,
                 line=dict(
-                    color=highlight_color if is_selected else grey_color,
+                    color=color_for_trace,
                     width=4 if is_selected else 1.5,
                 ),
                 marker=dict(
-                    color=highlight_color if is_selected else grey_color,
+                    color=color_for_trace,
                     size=8 if is_selected else 5,
                 ),
                 opacity=1.0 if is_selected else 0.5,
-                hovertemplate=f"<b>{club}</b>",
+
+                # --- Custom Hover ---
+                customdata=np.stack(
+                    [
+                        df_club["Club_x"],     # 0
+                        df_club["Season"],     # 1
+                        df_club["Diff_Ranks"], # 2
+                    ],
+                    axis=1
+                ),
+
+                hovertemplate=(
+                    "<b>%{customdata[0]}</b><br>"
+                    "Season: %{customdata[1]}<br>"
+                    "Rank Difference: %{customdata[2]:+.0f}<br>"
+                    "<extra></extra>"
+                ),
+
+                # --- Dynamically color tooltip background to match line ---
+                hoverlabel=dict(
+                    bgcolor=color_for_trace,     
+                    font_color="white",
+                    bordercolor="black"
+                ),
             )
         )
 
-    # Add zero reference line
-    fig3.add_hline(
-        y=0,
-        line=dict(color="black", dash="dot"),
-    )
+    # --- Reference line ---
+    fig3.add_hline(y=0, line=dict(color="black", dash="dot"))
 
-    # Layout polish
+    # --- Final layout ---
     fig3.update_layout(
         template="plotly_white",
         yaxis_title="Diff Rank (Positive = Overperforming)",
-        xaxis_title="Season",
+        xaxis_title=None,
         showlegend=False,
-        # title=f"Club Over/Underperformance Across Seasons (Highlight: {selected_club})",
-        title_font=dict(size=18),
         margin=dict(t=0, l=50, r=50, b=50),
     )
-    fig3.update_xaxes(type="category")
+
+    # === 👇 FORCE SEASON LABELS ON X-AXIS (IMPORTANT) ===
+    season_years = sorted(club_combined_df["Season_Year"].unique())
+    season_labels = (
+        club_combined_df.drop_duplicates("Season_Year")
+        .sort_values("Season_Year")["Season"]
+        .tolist()
+    )
+
+    fig3.update_xaxes(
+        tickmode="array",
+        tickvals=season_years,
+        ticktext=season_labels,
+    )
+
     return fig3
+
 
 
 def plot_competition_country_bars_highlight_line(
@@ -218,7 +263,22 @@ def plot_competition_country_bars_highlight_line(
                 width=bar_width,
                 marker_color=marker_color,
                 opacity=opacity,
-                hovertemplate=f"<b>{country}</b><br>Season: %{df_c['x_final']}<br>{value_col}: %{df_c[value_col]}<extra></extra>",
+
+                # --- Custom hover ---
+                customdata=np.stack(
+                    [
+                        df_c["country"],        # 0
+                        df_c["season_name"],    # 1
+                        df_c[value_col],        # 2
+                    ],
+                    axis=1,
+                ),
+                hovertemplate=(
+                    "<b>%{customdata[0]}</b><br>"
+                    "Season: %{customdata[1]}<br>"
+                    f"{value_col.replace('_',' ').title()}: " + "%{customdata[2]:,.0f}<br>"
+                    "<extra></extra>"
+                ),
             )
         )
 
@@ -238,8 +298,23 @@ def plot_competition_country_bars_highlight_line(
                 name=f"{highlight_country} trend",
                 line=dict(color=color, width=3),
                 marker=dict(color=color, size=8),
-                hovertemplate=f"<b>{highlight_country}</b><br>Season: %{df_h['x_final']}<br>{value_col}: %{df_h[value_col]}<extra></extra>",
                 showlegend=False,
+
+                # --- Custom hover ---
+                customdata=np.stack(
+                    [
+                        df_h["country"],        # 0
+                        df_h["season_name"],    # 1
+                        df_h[value_col],        # 2
+                    ],
+                    axis=1,
+                ),
+                hovertemplate=(
+                    "<b>%{customdata[0]}</b><br>"
+                    "Season: %{customdata[1]}<br>"
+                    f"{value_col.replace('_',' ').title()}: " + "%{customdata[2]:,.0f}<br>"
+                    "<extra></extra>"
+                ),
             )
         )
 
@@ -286,14 +361,16 @@ def plot_leagues_market_value(
 
         df["League"] = df["League"].replace(leagues_name_map)
 
+    df = df.rename(columns={"total_market_value":"Total Market Value", "average_market_value":"Average Market Value"})
+
     assert agg.lower() in ["total", "average"], (
         "value_col must be one of ['total','average']"
     )
     # Sort by date for correct line continuity
     if agg.lower() == "total":
-        y_value = "total_market_value"
+        y_value = "Total Market Value"
     else:
-        y_value = "average_market_value"
+        y_value = "Average Market Value"
 
     df = df.sort_values("Season")
 
@@ -308,6 +385,29 @@ def plot_leagues_market_value(
         # color_discrete_sequence=px.colors.qualitative.Set2,
         color_discrete_map=leagues_color_map,
     )
+
+    # --- FIX HOVER: assign per-trace correct customdata ---
+    for trace in fig.data:
+        # league name before legend renaming
+        league_clean = trace.name.split(" - ")[0]
+
+        df_trace = df[df["League"] == league_clean]
+
+
+        formatted_values = df_trace[y_value].apply(human_format)
+
+        trace.customdata = np.stack([
+            df_trace["League"],
+            formatted_values
+        ], axis=1)
+
+        
+
+        trace.hovertemplate = (
+            "<b>%{customdata[0]}</b><br>"
+            " %{customdata[1]}<br>"
+            "<extra></extra>"
+        )
 
     # Reverse Y-axis (rank 1 at top)
     # fig.update_yaxes(autorange="reversed")
@@ -433,6 +533,26 @@ def plot_competitive_measures(
         color_discrete_map=leagues_color_map,
         # color_discrete_sequence=px.colors.qualitative.Set2,
     )
+
+    for trace in fig.data:
+        league_clean = trace.name  # this matches df before legend renaming
+
+        # Filter only the rows that belong to this trace
+        df_trace = df[df["League"] == league_clean]
+
+        # Add League + raw numeric value
+        trace.customdata = np.stack(
+            [df_trace["League"], df_trace[y_value]], axis=1
+        )
+
+        # Custom hover
+        trace.hovertemplate = (
+            "<b>%{customdata[0]}</b><br>"
+            "Season: %{x}<br>"
+            f"{measure}: " + "%{customdata[1]:,.4f}<br>"
+            "<extra></extra>"
+        )
+
 
     # Reverse Y-axis (rank 1 at top)
     # fig.update_yaxes(autorange="reversed")
@@ -582,7 +702,7 @@ def plot_gini_hhi_quadrants(
     leagues_mapping,
     leagues_selection: List = [],
     seasons_selection: List = [],
-    highlight_league: str = None,
+    
     measure="Points",
 ):
     source = "opta"
@@ -681,8 +801,9 @@ def plot_gini_hhi_quadrants(
     for _, row in df_avg.iterrows():
         league = row["League"]
         color = leagues_color_map.get(league, "#333333")  # fallback color
-        size = 16 if league == highlight_league else 12
-        opacity = 1.0 if league == highlight_league else 0.9
+        size = 12 if league == "Pro League" else 12
+        opacity = 1.0 if league == "Pro League" else 0.9
+        symbol = "diamond" if league == "Pro League" else "circle"
 
         fig.add_trace(
             go.Scatter(
@@ -696,8 +817,16 @@ def plot_gini_hhi_quadrants(
                     color=color,
                     line=dict(width=1, color="white"),
                     opacity=opacity,
+                    symbol=symbol
                 ),
                 name=league,
+                customdata=[[row[gini], row[hhi]]],  # <-- add both values
+                hovertemplate=(
+                    "<b>%{text}</b><br>"
+                    + f"Gini - {measure}: " + "%{customdata[0]:,.3f}<br>"
+                    + f"HHI - {measure}: " + "%{customdata[1]:,.3f}<br>"
+                    "<extra></extra>"
+        ),
             )
         )
 
@@ -795,6 +924,36 @@ def plot_global_league_rankings(
         # color_discrete_sequence=px.colors.qualitative.Set2,
         color_discrete_map=leagues_color_map,
     )
+    for trace in fig.data:
+        league_clean = trace.name  # this is the league name before renaming
+
+        # filter df for rows belonging to this trace
+        df_trace = df[df["competitionName"] == league_clean]
+
+        # assemble customdata matrix
+        trace.customdata = np.stack(
+            [
+                df_trace["country"],                          # 0
+                df_trace["leagueConfederationRank"],          # 1
+                df_trace["leagueGlobalRank"],                 # 2
+                df_trace["rankingDate"].dt.strftime("%Y-%m-%d"),  # 3 formatted date
+            ],
+            axis=1
+        )
+
+        # safe string concatenation avoids f-string brace conflicts
+        hovertemplate = (
+            "<b>%{fullData.name}</b><br>"
+            "Country: %{customdata[0]}<br>"
+            "Confederation Rank: %{customdata[1]:,.0f}<br>"
+            "Global Rank: %{customdata[2]:,.0f}<br>"
+            "Date: %{customdata[3]}<br>"
+            "<extra></extra>"
+        )
+
+        trace.hovertemplate = hovertemplate
+
+
 
     # Reverse Y-axis (rank 1 at top)
     fig.update_yaxes(autorange="reversed")
@@ -860,7 +1019,7 @@ def plot_confederation_league_rankings(
     countries: List = [],
     leagues: List = [],
     highlight_league: str = None,
-    confederations: List = ["7yck0z0f9rlpeyatanjc1ylzp"],
+    confederations: List = ["AFC"],
 ):
     source = "opta"
 
@@ -876,7 +1035,7 @@ def plot_confederation_league_rankings(
     df = (
         df.groupby(
             [
-                "confederationUuid",
+                "confederationName",
                 "leagueUuid",
                 "countryUuid",
                 "rankingDate",
@@ -890,7 +1049,7 @@ def plot_confederation_league_rankings(
     )
     df["rankingDate"] = pd.to_datetime(df.rankingDate)
 
-    df = df[df.confederationUuid.isin(confederations)]
+    df = df[df.confederationName.isin(confederations)]
 
     # Sort by date for correct line continuity
     df = df.sort_values("rankingDate")
@@ -906,6 +1065,32 @@ def plot_confederation_league_rankings(
         # color_discrete_sequence=px.colors.qualitative.Set2,
         color_discrete_map=leagues_color_map,
     )
+
+    for trace in fig.data:
+        league_clean = trace.name  # before renaming later
+
+        df_trace = df[df["competitionName"] == league_clean]
+
+        trace.customdata = np.stack(
+            [
+                df_trace["country"],                   # 0
+                df_trace["leagueConfederationRank"],   # 1
+                df_trace["leagueGlobalRank"],          # 2
+                df_trace["rankingDate"].dt.strftime("%Y-%m-%d"),  # 3
+            ],
+            axis=1
+        )
+
+        hovertemplate = (
+            "<b>%{fullData.name}</b><br>"
+            "Country: %{customdata[0]}<br>"
+            "Confederation Rank: %{customdata[1]:,.0f}<br>"
+            "Global Rank: %{customdata[2]:,.0f}<br>"
+            "Date: %{customdata[3]}<br>"
+            "<extra></extra>"
+        )
+
+        trace.hovertemplate = hovertemplate
 
     # Reverse Y-axis so rank 1 is at the top
     fig.update_yaxes(autorange="reversed")
@@ -971,7 +1156,7 @@ def plot_club_rankings(
     club_mappings: pd.DataFrame,
     countries: List = [],
     leagues: List = [],
-    highlight_league: str = None,
+    clubs_selected: List =[],
     highlight_club: str = None,
     type_ranking: str = "Global",
 ):
@@ -989,7 +1174,7 @@ def plot_club_rankings(
         ranking = "currentConfederationRank"
         title_part = "Confederation"
 
-    df = df[(df.country.isin(countries)) & (df.competitionName == highlight_league)]
+    df = df[(df.country.isin(countries)) & (df.competitionName.isin(leagues))&(df.contestantClubName.isin(clubs_selected))]
 
     df = (
         df.groupby(
@@ -1023,20 +1208,56 @@ def plot_club_rankings(
         color_discrete_map=clubs_color_map,
     )
 
+    for trace in fig.data:
+
+        club_name = trace.name  # before the rename to "3. Al Ain"
+
+        # filter rows belonging to this club
+        df_trace = df[df["contestantClubName"] == club_name]
+
+        # build customdata (aligned row-per-point)
+        trace.customdata = np.stack(
+            [
+                df_trace["contestantClubName"],                   # 0
+                df_trace["country"],                               # 1
+                df_trace["currentConfederationRank"],              # 2
+                df_trace["currentGlobalRank"],                     # 3
+                df_trace["rankingDate"].dt.strftime("%Y-%m-%d"),   # 4
+            ],
+            axis=1,
+        )
+
+        # tooltip
+        trace.hovertemplate = (
+            "<b>%{customdata[0]}</b><br>"
+            "Country: %{customdata[1]}<br>"
+            "Confederation Rank: %{customdata[2]:,.0f}<br>"
+            "Global Rank: %{customdata[3]:,.0f}<br>"
+            "Date: %{customdata[4]}<br>"
+            "<extra></extra>"
+        )
+
     # Reverse Y-axis (rank 1 at top)
     fig.update_yaxes(autorange="reversed")
 
     # 🔹 Highlight selected league
     if highlight_club:
+        new_order = []
+        highlighted_trace = None
         for trace in fig.data:
             if trace.name == highlight_club:
                 trace.update(line=dict(width=4), marker=dict(size=10), opacity=1.0)
+                highlighted_trace = trace
             else:
                 trace.update(
                     line=dict(width=1.5, color="lightgrey"),
                     marker=dict(size=6, color="lightgrey"),
                     opacity=0.4,
                 )
+                new_order.append(trace)
+        if highlighted_trace:
+            new_order.append(highlighted_trace)
+        fig.data = tuple(new_order)
 
     # 🔹 Determine latest rank for each competition
     latest_ranks = (
@@ -1132,7 +1353,7 @@ def plot_global_league_rankings_faceted(
         template="plotly_white",
         showlegend=False,  # one legend only
         height=600,
-        title=dict(text="League Global Rankings (Faceted)", x=0.5),
+        title="",
         margin=dict(t=60, l=30, r=30, b=50),
     )
 
@@ -1143,7 +1364,7 @@ def plot_global_league_rankings_faceted(
                 trace.update(line=dict(width=4))
             else:
                 trace.update(line=dict(width=1, color="lightgrey"))
-
+ 
     return fig
 
 
@@ -1232,6 +1453,48 @@ def plot_global_league_rankings_faceted_highlight(
         color_discrete_map="identity",
     )
 
+    for trace in fig.data:
+
+        # Skip traces with no x/y data (facet scaffolding)
+        if trace.x is None or trace.y is None or len(trace.x) == 0:
+            continue
+
+        # Extract league name correctly
+        # px stores the line_group in the trace.name only if color = identity
+        league_name = trace.customdata[0][0] if hasattr(trace, "customdata") and trace.customdata is not None else None
+
+        if league_name is None or league_name not in df_facet["competitionName"].unique():
+            # fallback: detect league from df_facet by matching x values
+            possible = df_facet[df_facet["rankingDate"].isin(trace.x)]["competitionName"].unique()
+            if len(possible) == 1:
+                league_name = possible[0]
+            else:
+                continue
+
+        df_trace = df_facet[df_facet["competitionName"] == league_name]
+
+        trace.customdata = np.stack(
+            [
+                df_trace["competitionName"],                    # 0
+                df_trace["country"],                             # 1
+                df_trace["leagueConfederationRank"],             # 2
+                df_trace["leagueGlobalRank"],                    # 3
+                df_trace["rankingDate"].dt.strftime("%Y-%m-%d"), # 4
+            ],
+            axis=1,
+        )
+
+        trace.hovertemplate = (
+            "<b>%{customdata[0]}</b><br>"
+            "Country: %{customdata[1]}<br>"
+            "Confederation Rank: %{customdata[2]:,.0f}<br>"
+            "Global Rank: %{customdata[3]:,.0f}<br>"
+            "Date: %{customdata[4]}<br>"
+            "<extra></extra>"
+        )
+
+
+
     # --- 6️⃣ Style lines ---
     for trace in fig.data:
         league_name = trace.name
@@ -1283,7 +1546,7 @@ def plot_global_league_rankings_faceted_highlight(
     fig.update_layout(
         template="plotly_white",
         showlegend=False,
-        title=dict(text="League Global Rankings — Highlighted per Facet", x=0.5),
+        title=None,
         margin=dict(t=60, l=30, r=30, b=50),
         height=300 * ((len(ordered_leagues) + facet_wrap - 1) // facet_wrap),
     )
@@ -1569,8 +1832,10 @@ def plot_scatter_value(
             x=trendline.x,
             y=trendline.y,
             mode="lines",
-            name=f"Trendline (R² = {r_squared:.3f})",
+            #name=f"Trendline (R² = {r_squared:.3f})",
+            name="",
             line=dict(color="rgba(255, 0, 0, 0.5)", dash="dash"),
+            showlegend=False
         )
     )
 
@@ -1586,6 +1851,28 @@ def plot_scatter_value(
             # hovertemplate=f'<b>%{df[category]}</b><br>{x}: %{{x}}<br>{y}: %{{y}}<extra></extra>',
             showlegend=False,
         )
+    )
+
+    trace = fig.data[1]
+
+    # Pre-format values into strings
+    formatted_x = df[x].apply(human_format)
+    formatted_y = df[y].apply(human_format)
+
+    trace.customdata = np.stack(
+        [
+            df[category],   # 0 club name
+            formatted_x,    # 1 formatted x value
+            formatted_y,    # 2 formatted y value
+        ],
+        axis=1,
+    )
+
+    trace.hovertemplate = (
+        "<b>%{customdata[0]}</b><br>"
+        + f"{x}: " + "%{customdata[1]}<br>"
+        + f"{y}: " + "%{customdata[2]}<br>"
+        "<extra></extra>"
     )
 
     # Calculate logo size
@@ -1625,6 +1912,13 @@ def plot_scatter_value(
         yaxis_title=y,
         hovermode="closest",
         template="plotly_white",
+        margin=dict(t=60, l=30, r=30, b=50),
+        hoverlabel=dict(
+            bgcolor="grey",     # background color
+            font_size=12,
+            font_color="white",
+            bordercolor="grey"
+        ),
         annotations=[
             dict(
                 text=f"R² = {r_squared:.3f}",

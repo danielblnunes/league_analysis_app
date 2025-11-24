@@ -1,0 +1,34 @@
+<script>
+function overrideBranding() {
+    // ---- TITLE (already working for you) ----
+    document.title = "UAE Pro League";
+
+    // ---- FAVICON FIX: BULLETPROOF METHOD ----
+    // Remove ALL existing favicons added by Marimo
+    const existingFavs = document.querySelectorAll("link[rel*='icon']");
+    existingFavs.forEach(el => el.parentNode.removeChild(el));
+
+    // Create a new <link rel="icon"> and ensure it is last in head
+    const link = document.createElement("link");
+    link.rel = "icon";
+    link.type = "image/png";
+    // Use version bump to bust browser caching
+    link.href = "assets/images/favicon.png";
+    document.head.appendChild(link);
+}
+
+// Marimo hydrates UI *after* load; this must run afterward.
+function hookBrandingOverride() {
+    overrideBranding();
+
+    // Re-apply repeatedly for first 2 seconds (beats Marimo runtime)
+    let tries = 0;
+    const interval = setInterval(() => {
+        overrideBranding();
+        tries++;
+        if (tries > 20) clearInterval(interval);
+    }, 100);
+}
+
+window.addEventListener("load", hookBrandingOverride);
+</script>

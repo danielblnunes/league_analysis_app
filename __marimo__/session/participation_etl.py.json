@@ -1,0 +1,158 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.17.7"
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "254e0ab4fc0fcbe4858b637ed749bdb7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "58d57f1f237ca3088f8645432e6d6edb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='color:blue'><span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"load-data\">Load Data</h2></span></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "e8a9750bb33cf498f9350b4886d09962",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "76f6189e713858056ff1601c59625301",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "[2025-11-23T13:36:28Z WARN  delta_kernel::engine::default::json] read_json receiver end of channel dropped before sending completed\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "a4e8f18dcd964d75d12aa171481b1d7f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "90318885484a472cd3cceba3b1f3378f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "0a04deac8dcf90141d2e4033eca3008e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "abc3a15907ff0eb30cc0993e02fe29d9",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "0c5d93ec0857c7c57138e37ccdf96c03",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='BYtC-0' random-id='7813c743-4276-0533-73e4-856c548399ec'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;season_id&#92;&quot;:20310,&#92;&quot;fixture_id&#92;&quot;:18726506,&#92;&quot;team_id&#92;&quot;:10677,&#92;&quot;player_id&#92;&quot;:69916.0,&#92;&quot;type_id&#92;&quot;:11,&#92;&quot;formation_position&#92;&quot;:11.0,&#92;&quot;position_id&#92;&quot;:26.0,&#92;&quot;minutes&#92;&quot;:90.0,&#92;&quot;player_country_id&#92;&quot;:20.0,&#92;&quot;player_nationality_id&#92;&quot;:20.0,&#92;&quot;player_name&#92;&quot;:&#92;&quot;Pedro Miguel Pina Eug&#92;&#92;u00e9nio&#92;&quot;,&#92;&quot;player_birthdate&#92;&quot;:&#92;&quot;1990-06-26&#92;&quot;,&#92;&quot;season_name&#92;&quot;:&#92;&quot;2022/2023&#92;&quot;,&#92;&quot;season_starting_at&#92;&quot;:&#92;&quot;2022-08-25&#92;&quot;,&#92;&quot;season_ending_at&#92;&quot;:&#92;&quot;2023-05-31&#92;&quot;,&#92;&quot;league_id&#92;&quot;:944,&#92;&quot;league_name&#92;&quot;:&#92;&quot;Pro League&#92;&quot;,&#92;&quot;player_age&#92;&quot;:32.0,&#92;&quot;age_group&#92;&quot;:&#92;&quot;30&#92;&#92;u201334&#92;&quot;,&#92;&quot;age_group_alt&#92;&quot;:&#92;&quot;30&#92;&#92;u201334&#92;&quot;,&#92;&quot;age_group_order&#92;&quot;:3,&#92;&quot;team_name&#92;&quot;:&#92;&quot;Al Adalah&#92;&quot;,&#92;&quot;country_id&#92;&quot;:35376,&#92;&quot;country_name&#92;&quot;:&#92;&quot;Saudi Arabia&#92;&quot;,&#92;&quot;player_country_name&#92;&quot;:&#92;&quot;Portugal&#92;&quot;,&#92;&quot;player_nationality_name&#92;&quot;:&#92;&quot;Portugal&#92;&quot;,&#92;&quot;same_country&#92;&quot;:true,&#92;&quot;nat_status&#92;&quot;:&#92;&quot;Foreign&#92;&quot;,&#92;&quot;is_u23&#92;&quot;:false,&#92;&quot;is_starter&#92;&quot;:true,&#92;&quot;position_name&#92;&quot;:&#92;&quot;Midfielder&#92;&quot;},{&#92;&quot;season_id&#92;&quot;:20310,&#92;&quot;fixture_id&#92;&quot;:18726506,&#92;&quot;team_id&#92;&quot;:10677,&#92;&quot;player_id&#92;&quot;:37653582.0,&#92;&quot;type_id&#92;&quot;:12,&#92;&quot;formation_position&#92;&quot;:null,&#92;&quot;position_id&#92;&quot;:27.0,&#92;&quot;minutes&#92;&quot;:null,&#92;&quot;player_country_id&#92;&quot;:35376.0,&#92;&quot;player_nationality_id&#92;&quot;:35376.0,&#92;&quot;player_name&#92;&quot;:&#92;&quot;Mohammed Abo Abd&#92;&quot;,&#92;&quot;player_birthdate&#92;&quot;:&#92;&quot;2001-12-26&#92;&quot;,&#92;&quot;season_name&#92;&quot;:&#92;&quot;2022/2023&#92;&quot;,&#92;&quot;season_starting_at&#92;&quot;:&#92;&quot;2022-08-25&#92;&quot;,&#92;&quot;season_ending_at&#92;&quot;:&#92;&quot;2023-05-31&#92;&quot;,&#92;&quot;league_id&#92;&quot;:944,&#92;&quot;league_name&#92;&quot;:&#92;&quot;Pro League&#92;&quot;,&#92;&quot;player_age&#92;&quot;:20.0,&#92;&quot;age_group&#92;&quot;:&#92;&quot;Under 23&#92;&quot;,&#92;&quot;age_group_alt&#92;&quot;:&#92;&quot;Under 21&#92;&quot;,&#92;&quot;age_group_order&#92;&quot;:1,&#92;&quot;team_name&#92;&quot;:&#92;&quot;Al Adalah&#92;&quot;,&#92;&quot;country_id&#92;&quot;:35376,&#92;&quot;country_name&#92;&quot;:&#92;&quot;Saudi Arabia&#92;&quot;,&#92;&quot;player_country_name&#92;&quot;:&#92;&quot;Saudi Arabia&#92;&quot;,&#92;&quot;player_nationality_name&#92;&quot;:&#92;&quot;Saudi Arabia&#92;&quot;,&#92;&quot;same_country&#92;&quot;:true,&#92;&quot;nat_status&#92;&quot;:&#92;&quot;National&#92;&quot;,&#92;&quot;is_u23&#92;&quot;:true,&#92;&quot;is_starter&#92;&quot;:false,&#92;&quot;position_name&#92;&quot;:&#92;&quot;Attacker&#92;&quot;},{&#92;&quot;season_id&#92;&quot;:20310,&#92;&quot;fixture_id&#92;&quot;:18726506,&#92;&quot;team_id&#92;&quot;:10677,&#92;&quot;player_id&#92;&quot;:214741.0,&#92;&quot;type_id&#92;&quot;:11,&#92;&quot;formation_position&#92;&quot;:9.0,&#92;&quot;position_id&#92;&quot;:27.0,&#92;&quot;minutes&#92;&quot;:90.0,&#92;&quot;player_country_id&#92;&quot;:353.0,&#92;&quot;player_nationality_id&#92;&quot;:353.0,&#92;&quot;player_name&#92;&quot;:&#92;&quot;Reinaldo Lenis Montes&#92;&quot;,&#92;&quot;player_birthdate&#92;&quot;:&#92;&quot;1992-07-20&#92;&quot;,&#92;&quot;season_name&#92;&quot;:&#92;&quot;2022/2023&#92;&quot;,&#92;&quot;season_starting_at&#92;&quot;:&#92;&quot;2022-08-25&#92;&quot;,&#92;&quot;season_ending_at&#92;&quot;:&#92;&quot;2023-05-31&#92;&quot;,&#92;&quot;league_id&#92;&quot;:944,&#92;&quot;league_name&#92;&quot;:&#92;&quot;Pro League&#92;&quot;,&#92;&quot;player_age&#92;&quot;:30.0,&#92;&quot;age_group&#92;&quot;:&#92;&quot;30&#92;&#92;u201334&#92;&quot;,&#92;&quot;age_group_alt&#92;&quot;:&#92;&quot;30&#92;&#92;u201334&#92;&quot;,&#92;&quot;age_group_order&#92;&quot;:3,&#92;&quot;team_name&#92;&quot;:&#92;&quot;Al Adalah&#92;&quot;,&#92;&quot;country_id&#92;&quot;:35376,&#92;&quot;country_name&#92;&quot;:&#92;&quot;Saudi Arabia&#92;&quot;,&#92;&quot;player_country_name&#92;&quot;:&#92;&quot;Colombia&#92;&quot;,&#92;&quot;player_nationality_name&#92;&quot;:&#92;&quot;Colombia&#92;&quot;,&#92;&quot;same_country&#92;&quot;:true,&#92;&quot;nat_status&#92;&quot;:&#92;&quot;Foreign&#92;&quot;,&#92;&quot;is_u23&#92;&quot;:false,&#92;&quot;is_starter&#92;&quot;:true,&#92;&quot;position_name&#92;&quot;:&#92;&quot;Attacker&#92;&quot;},{&#92;&quot;season_id&#92;&quot;:20310,&#92;&quot;fixture_id&#92;&quot;:18726506,&#92;&quot;team_id&#92;&quot;:10677,&#92;&quot;player_id&#92;&quot;:787497.0,&#92;&quot;type_id&#92;&quot;:11,&#92;&quot;formation_position&#92;&quot;:2.0,&#92;&quot;position_id&#92;&quot;:25.0,&#92;&quot;minutes&#92;&quot;:90.0,&#92;&quot;player_country_id&#92;&quot;:35376.0,&#92;&quot;player_nationality_id&#92;&quot;:35376.0,&#92;&quot;player_name&#92;&quot;:&#92;&quot;Abdulaziz Mohasen Aljamman Aldossary&#92;&quot;,&#92;&quot;player_birthdate&#92;&quot;:&#92;&quot;1996-02-01&#92;&quot;,&#92;&quot;season_name&#92;&quot;:&#92;&quot;2022/2023&#92;&quot;,&#92;&quot;season_starting_at&#92;&quot;:&#92;&quot;2022-08-25&#92;&quot;,&#92;&quot;season_ending_at&#92;&quot;:&#92;&quot;2023-05-31&#92;&quot;,&#92;&quot;league_id&#92;&quot;:944,&#92;&quot;league_name&#92;&quot;:&#92;&quot;Pro League&#92;&quot;,&#92;&quot;player_age&#92;&quot;:26.0,&#92;&quot;age_group&#92;&quot;:&#92;&quot;24&#92;&#92;u201329&#92;&quot;,&#92;&quot;age_group_alt&#92;&quot;:&#92;&quot;24&#92;&#92;u201329&#92;&quot;,&#92;&quot;age_group_order&#92;&quot;:2,&#92;&quot;team_name&#92;&quot;:&#92;&quot;Al Adalah&#92;&quot;,&#92;&quot;country_id&#92;&quot;:35376,&#92;&quot;country_name&#92;&quot;:&#92;&quot;Saudi Arabia&#92;&quot;,&#92;&quot;player_country_name&#92;&quot;:&#92;&quot;Saudi Arabia&#92;&quot;,&#92;&quot;player_nationality_name&#92;&quot;:&#92;&quot;Saudi Arabia&#92;&quot;,&#92;&quot;same_country&#92;&quot;:true,&#92;&quot;nat_status&#92;&quot;:&#92;&quot;National&#92;&quot;,&#92;&quot;is_u23&#92;&quot;:false,&#92;&quot;is_starter&#92;&quot;:true,&#92;&quot;position_name&#92;&quot;:&#92;&quot;Defender&#92;&quot;},{&#92;&quot;season_id&#92;&quot;:20310,&#92;&quot;fixture_id&#92;&quot;:18726506,&#92;&quot;team_id&#92;&quot;:10677,&#92;&quot;player_id&#92;&quot;:146899.0,&#92;&quot;type_id&#92;&quot;:11,&#92;&quot;formation_position&#92;&quot;:1.0,&#92;&quot;position_id&#92;&quot;:24.0,&#92;&quot;minutes&#92;&quot;:90.0,&#92;&quot;player_country_id&#92;&quot;:998.0,&#92;&quot;player_nationality_id&#92;&quot;:998.0,&#92;&quot;player_name&#92;&quot;:&#92;&quot;Milan Mijatovi&#92;&#92;u0107&#92;&quot;,&#92;&quot;player_birthdate&#92;&quot;:&#92;&quot;1987-07-26&#92;&quot;,&#92;&quot;season_name&#92;&quot;:&#92;&quot;2022/2023&#92;&quot;,&#92;&quot;season_starting_at&#92;&quot;:&#92;&quot;2022-08-25&#92;&quot;,&#92;&quot;season_ending_at&#92;&quot;:&#92;&quot;2023-05-31&#92;&quot;,&#92;&quot;league_id&#92;&quot;:944,&#92;&quot;league_name&#92;&quot;:&#92;&quot;Pro League&#92;&quot;,&#92;&quot;player_age&#92;&quot;:35.0,&#92;&quot;age_group&#92;&quot;:&#92;&quot;35+&#92;&quot;,&#92;&quot;age_group_alt&#92;&quot;:&#92;&quot;35+&#92;&quot;,&#92;&quot;age_group_order&#92;&quot;:4,&#92;&quot;team_name&#92;&quot;:&#92;&quot;Al Adalah&#92;&quot;,&#92;&quot;country_id&#92;&quot;:35376,&#92;&quot;country_name&#92;&quot;:&#92;&quot;Saudi Arabia&#92;&quot;,&#92;&quot;player_country_name&#92;&quot;:&#92;&quot;Montenegro&#92;&quot;,&#92;&quot;player_nationality_name&#92;&quot;:&#92;&quot;Montenegro&#92;&quot;,&#92;&quot;same_country&#92;&quot;:true,&#92;&quot;nat_status&#92;&quot;:&#92;&quot;Foreign&#92;&quot;,&#92;&quot;is_u23&#92;&quot;:false,&#92;&quot;is_starter&#92;&quot;:true,&#92;&quot;position_name&#92;&quot;:&#92;&quot;Goalkeeper&#92;&quot;},{&#92;&quot;season_id&#92;&quot;:20310,&#92;&quot;fixture_id&#92;&quot;:18726506,&#92;&quot;team_id&#92;&quot;:10677,&#92;&quot;player_id&#92;&quot;:6573.0,&#92;&quot;type_id&#92;&quot;:11,&#92;&quot;formation_position&#92;&quot;:10.0,&#92;&quot;position_id&#92;&quot;:27.0,&#92;&quot;minutes&#92;&quot;:90.0,&#92;&quot;player_country_id&#92;&quot;:47.0,&#92;&quot;player_nationality_id&#92;&quot;:47.0,&#92;&quot;player_name&#92;&quot;:&#92;&quot;Marcus Antonsson&#92;&quot;,&#92;&quot;player_birthdate&#92;&quot;:&#92;&quot;1991-05-08&#92;&quot;,&#92;&quot;season_name&#92;&quot;:&#92;&quot;2022/2023&#92;&quot;,&#92;&quot;season_starting_at&#92;&quot;:&#92;&quot;2022-08-25&#92;&quot;,&#92;&quot;season_ending_at&#92;&quot;:&#92;&quot;2023-05-31&#92;&quot;,&#92;&quot;league_id&#92;&quot;:944,&#92;&quot;league_name&#92;&quot;:&#92;&quot;Pro League&#92;&quot;,&#92;&quot;player_age&#92;&quot;:31.0,&#92;&quot;age_group&#92;&quot;:&#92;&quot;30&#92;&#92;u201334&#92;&quot;,&#92;&quot;age_group_alt&#92;&quot;:&#92;&quot;30&#92;&#92;u201334&#92;&quot;,&#92;&quot;age_group_order&#92;&quot;:3,&#92;&quot;team_name&#92;&quot;:&#92;&quot;Al Adalah&#92;&quot;,&#92;&quot;country_id&#92;&quot;:35376,&#92;&quot;country_name&#92;&quot;:&#92;&quot;Saudi Arabia&#92;&quot;,&#92;&quot;player_country_name&#92;&quot;:&#92;&quot;Sweden&#92;&quot;,&#92;&quot;player_nationality_name&#92;&quot;:&#92;&quot;Sweden&#92;&quot;,&#92;&quot;same_country&#92;&quot;:true,&#92;&quot;nat_status&#92;&quot;:&#92;&quot;Foreign&#92;&quot;,&#92;&quot;is_u23&#92;&quot;:false,&#92;&quot;is_starter&#92;&quot;:true,&#92;&quot;position_name&#92;&quot;:&#92;&quot;Attacker&#92;&quot;},{&#92;&quot;season_id&#92;&quot;:20310,&#92;&quot;fixture_id&#92;&quot;:18726506,&#92;&quot;team_id&#92;&quot;:10677,&#92;&quot;player_id&#92;&quot;:155621.0,&#92;&quot;type_id&#92;&quot;:11,&#92;&quot;formation_position&#92;&quot;:3.0,&#92;&quot;position_id&#92;&quot;:25.0,&#92;&quot;minutes&#92;&quot;:90.0,&#92;&quot;player_country_id&#92;&quot;:401.0,&#92;&quot;player_nationality_id&#92;&quot;:401.0,&#92;&quot;player_name&#92;&quot;:&#92;&quot;Boris God&#92;&#92;u00e1l&#92;&quot;,&#92;&quot;player_birthdate&#92;&quot;:&#92;&quot;1987-05-27&#92;&quot;,&#92;&quot;season_name&#92;&quot;:&#92;&quot;2022/2023&#92;&quot;,&#92;&quot;season_starting_at&#92;&quot;:&#92;&quot;2022-08-25&#92;&quot;,&#92;&quot;season_ending_at&#92;&quot;:&#92;&quot;2023-05-31&#92;&quot;,&#92;&quot;league_id&#92;&quot;:944,&#92;&quot;league_name&#92;&quot;:&#92;&quot;Pro League&#92;&quot;,&#92;&quot;player_age&#92;&quot;:35.0,&#92;&quot;age_group&#92;&quot;:&#92;&quot;35+&#92;&quot;,&#92;&quot;age_group_alt&#92;&quot;:&#92;&quot;35+&#92;&quot;,&#92;&quot;age_group_order&#92;&quot;:4,&#92;&quot;team_name&#92;&quot;:&#92;&quot;Al Adalah&#92;&quot;,&#92;&quot;country_id&#92;&quot;:35376,&#92;&quot;country_name&#92;&quot;:&#92;&quot;Saudi Arabia&#92;&quot;,&#92;&quot;player_country_name&#92;&quot;:&#92;&quot;Slovakia&#92;&quot;,&#92;&quot;player_nationality_name&#92;&quot;:&#92;&quot;Slovakia&#92;&quot;,&#92;&quot;same_country&#92;&quot;:true,&#92;&quot;nat_status&#92;&quot;:&#92;&quot;Foreign&#92;&quot;,&#92;&quot;is_u23&#92;&quot;:false,&#92;&quot;is_starter&#92;&quot;:true,&#92;&quot;position_name&#92;&quot;:&#92;&quot;Defender&#92;&quot;},{&#92;&quot;season_id&#92;&quot;:20310,&#92;&quot;fixture_id&#92;&quot;:18726506,&#92;&quot;team_id&#92;&quot;:10677,&#92;&quot;player_id&#92;&quot;:258605.0,&#92;&quot;type_id&#92;&quot;:11,&#92;&quot;formation_position&#92;&quot;:8.0,&#92;&quot;position_id&#92;&quot;:26.0,&#92;&quot;minutes&#92;&quot;:90.0,&#92;&quot;player_country_id&#92;&quot;:338.0,&#92;&quot;player_nationality_id&#92;&quot;:338.0,&#92;&quot;player_name&#92;&quot;:&#92;&quot;Christofer Gonz&#92;&#92;u00e1les Crespo&#92;&quot;,&#92;&quot;player_birthdate&#92;&quot;:&#92;&quot;1992-10-12&#92;&quot;,&#92;&quot;season_name&#92;&quot;:&#92;&quot;2022/2023&#92;&quot;,&#92;&quot;season_starting_at&#92;&quot;:&#92;&quot;2022-08-25&#92;&quot;,&#92;&quot;season_ending_at&#92;&quot;:&#92;&quot;2023-05-31&#92;&quot;,&#92;&quot;league_id&#92;&quot;:944,&#92;&quot;league_name&#92;&quot;:&#92;&quot;Pro League&#92;&quot;,&#92;&quot;player_age&#92;&quot;:29.0,&#92;&quot;age_group&#92;&quot;:&#92;&quot;24&#92;&#92;u201329&#92;&quot;,&#92;&quot;age_group_alt&#92;&quot;:&#92;&quot;24&#92;&#92;u201329&#92;&quot;,&#92;&quot;age_group_order&#92;&quot;:2,&#92;&quot;team_name&#92;&quot;:&#92;&quot;Al Adalah&#92;&quot;,&#92;&quot;country_id&#92;&quot;:35376,&#92;&quot;country_name&#92;&quot;:&#92;&quot;Saudi Arabia&#92;&quot;,&#92;&quot;player_country_name&#92;&quot;:&#92;&quot;Peru&#92;&quot;,&#92;&quot;player_nationality_name&#92;&quot;:&#92;&quot;Peru&#92;&quot;,&#92;&quot;same_country&#92;&quot;:true,&#92;&quot;nat_status&#92;&quot;:&#92;&quot;Foreign&#92;&quot;,&#92;&quot;is_u23&#92;&quot;:false,&#92;&quot;is_starter&#92;&quot;:true,&#92;&quot;position_name&#92;&quot;:&#92;&quot;Midfielder&#92;&quot;},{&#92;&quot;season_id&#92;&quot;:20310,&#92;&quot;fixture_id&#92;&quot;:18726506,&#92;&quot;team_id&#92;&quot;:10677,&#92;&quot;player_id&#92;&quot;:303539.0,&#92;&quot;type_id&#92;&quot;:11,&#92;&quot;formation_position&#92;&quot;:6.0,&#92;&quot;position_id&#92;&quot;:26.0,&#92;&quot;minutes&#92;&quot;:74.0,&#92;&quot;player_country_id&#92;&quot;:35376.0,&#92;&quot;player_nationality_id&#92;&quot;:35376.0,&#92;&quot;player_name&#92;&quot;:&#92;&quot;Khalid Hamdi&#92;&quot;,&#92;&quot;player_birthdate&#92;&quot;:&#92;&quot;1991-08-17&#92;&quot;,&#92;&quot;season_name&#92;&quot;:&#92;&quot;2022/2023&#92;&quot;,&#92;&quot;season_starting_at&#92;&quot;:&#92;&quot;2022-08-25&#92;&quot;,&#92;&quot;season_ending_at&#92;&quot;:&#92;&quot;2023-05-31&#92;&quot;,&#92;&quot;league_id&#92;&quot;:944,&#92;&quot;league_name&#92;&quot;:&#92;&quot;Pro League&#92;&quot;,&#92;&quot;player_age&#92;&quot;:31.0,&#92;&quot;age_group&#92;&quot;:&#92;&quot;30&#92;&#92;u201334&#92;&quot;,&#92;&quot;age_group_alt&#92;&quot;:&#92;&quot;30&#92;&#92;u201334&#92;&quot;,&#92;&quot;age_group_order&#92;&quot;:3,&#92;&quot;team_name&#92;&quot;:&#92;&quot;Al Adalah&#92;&quot;,&#92;&quot;country_id&#92;&quot;:35376,&#92;&quot;country_name&#92;&quot;:&#92;&quot;Saudi Arabia&#92;&quot;,&#92;&quot;player_country_name&#92;&quot;:&#92;&quot;Saudi Arabia&#92;&quot;,&#92;&quot;player_nationality_name&#92;&quot;:&#92;&quot;Saudi Arabia&#92;&quot;,&#92;&quot;same_country&#92;&quot;:true,&#92;&quot;nat_status&#92;&quot;:&#92;&quot;National&#92;&quot;,&#92;&quot;is_u23&#92;&quot;:false,&#92;&quot;is_starter&#92;&quot;:true,&#92;&quot;position_name&#92;&quot;:&#92;&quot;Midfielder&#92;&quot;},{&#92;&quot;season_id&#92;&quot;:20310,&#92;&quot;fixture_id&#92;&quot;:18726506,&#92;&quot;team_id&#92;&quot;:10677,&#92;&quot;player_id&#92;&quot;:37532083.0,&#92;&quot;type_id&#92;&quot;:11,&#92;&quot;formation_position&#92;&quot;:5.0,&#92;&quot;position_id&#92;&quot;:25.0,&#92;&quot;minutes&#92;&quot;:90.0,&#92;&quot;player_country_id&#92;&quot;:35376.0,&#92;&quot;player_nationality_id&#92;&quot;:35376.0,&#92;&quot;player_name&#92;&quot;:&#92;&quot;Mohammed Al Oufi&#92;&quot;,&#92;&quot;player_birthdate&#92;&quot;:&#92;&quot;2002-08-08&#92;&quot;,&#92;&quot;season_name&#92;&quot;:&#92;&quot;2022/2023&#92;&quot;,&#92;&quot;season_starting_at&#92;&quot;:&#92;&quot;2022-08-25&#92;&quot;,&#92;&quot;season_ending_at&#92;&quot;:&#92;&quot;2023-05-31&#92;&quot;,&#92;&quot;league_id&#92;&quot;:944,&#92;&quot;league_name&#92;&quot;:&#92;&quot;Pro League&#92;&quot;,&#92;&quot;player_age&#92;&quot;:20.0,&#92;&quot;age_group&#92;&quot;:&#92;&quot;Under 23&#92;&quot;,&#92;&quot;age_group_alt&#92;&quot;:&#92;&quot;Under 21&#92;&quot;,&#92;&quot;age_group_order&#92;&quot;:1,&#92;&quot;team_name&#92;&quot;:&#92;&quot;Al Adalah&#92;&quot;,&#92;&quot;country_id&#92;&quot;:35376,&#92;&quot;country_name&#92;&quot;:&#92;&quot;Saudi Arabia&#92;&quot;,&#92;&quot;player_country_name&#92;&quot;:&#92;&quot;Saudi Arabia&#92;&quot;,&#92;&quot;player_nationality_name&#92;&quot;:&#92;&quot;Saudi Arabia&#92;&quot;,&#92;&quot;same_country&#92;&quot;:true,&#92;&quot;nat_status&#92;&quot;:&#92;&quot;National&#92;&quot;,&#92;&quot;is_u23&#92;&quot;:true,&#92;&quot;is_starter&#92;&quot;:true,&#92;&quot;position_name&#92;&quot;:&#92;&quot;Defender&#92;&quot;}]&quot;' data-total-rows='716241' data-total-columns='31' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='[[&quot;season_id&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;fixture_id&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;team_id&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;player_id&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;type_id&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;formation_position&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;position_id&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;minutes&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;player_country_id&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;player_nationality_id&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;player_name&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;player_birthdate&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;season_name&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;season_starting_at&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;season_ending_at&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;league_id&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;league_name&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;player_age&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;age_group&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;age_group_alt&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;age_group_order&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;team_name&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;country_id&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;country_name&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;player_country_name&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;player_nationality_name&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;same_country&quot;,[&quot;boolean&quot;,&quot;bool&quot;]],[&quot;nat_status&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;is_u23&quot;,[&quot;boolean&quot;,&quot;bool&quot;]],[&quot;is_starter&quot;,[&quot;boolean&quot;,&quot;bool&quot;]],[&quot;position_name&quot;,[&quot;string&quot;,&quot;object&quot;]]]' data-show-filters='true' data-show-download='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "4afa755dd8ceba268a5932750a8a1b8b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": null,
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}

@@ -49,25 +49,9 @@ The app will be available at `http://localhost:2718` by default.
 docker build -t league-analysis-app .
 
 # Run the container
-docker run -p 8080:8080 league-analysis-app
+docker run --env-file .env -p 8080:8080 league-analysis-app
 
 # Visit http://localhost:8080
-```
-
-### Docker Compose (Optional)
-
-```bash
-# Build and run with docker-compose
-docker compose up --build
-
-# Run in background
-docker compose up -d
-
-# View logs
-docker compose logs -f
-
-# Stop
-docker compose down
 ```
 
 ## Project Structure
@@ -95,22 +79,4 @@ docker compose down
 - **Sportsmonks**: League and match data
 - **AFC**: Confederation records
 
-## Deployment Options
 
-The containerized app can be deployed to:
-
-- **Google Cloud Run**: Serverless, auto-scaling
-- **AWS ECS/Fargate**: Container orchestration
-- **Azure Container Apps**: Serverless containers
-- **Railway**: Simple deployment platform
-- **Fly.io**: Edge deployment
-- **Render**: Easy PaaS deployment
-
-## Health Endpoints
-
-- `/health` or `/healthz` - Health check endpoint
-- `/api/status` - Server status JSON
-
-## License
-
-[Add your license here]

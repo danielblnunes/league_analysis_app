@@ -1,14 +1,23 @@
 import marimo
 
 __generated_with = "0.17.7"
-app = marimo.App(width="medium", css_file="custom.css")
+app = marimo.App(
+    width="medium",
+    css_file="custom.css",
+    html_head_file="head.html",
+)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""
-    # start
-    """)
+
+    mo.nav_menu({
+    "/": "Home",
+     "/league-performance": "League Benchmarking", 
+    "/analysis": "Policy Impact Analysis",
+
+        "/participation": "Participation Analysis",
+    })
     return
 
 
@@ -27,19 +36,6 @@ def _(mo, uaepl_logo_landscape):
 
 
 @app.cell(hide_code=True)
-def _(combined_df, mo):
-    leagues_drop = mo.ui.dropdown(combined_df.League.unique(),value="UAE1" ,label="League")
-    seasons_drop = mo.ui.dropdown(combined_df.Season.unique(), value = sorted(combined_df.Season.unique())[-1],label="Season")
-    return leagues_drop, seasons_drop
-
-
-@app.cell(hide_code=True)
-def _(filtered_combined_df, mo):
-    clubs_drop = mo.ui.dropdown(filtered_combined_df.Club_x.unique(), value=filtered_combined_df.Club_x.unique()[0], label="Clubs")
-    return (clubs_drop,)
-
-
-@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     <div class = "ptext">This report provides a comprehensive assessment of league competitiveness and attractiveness through comparative analysis with peer leagues. By examining club performance, international standings, market dynamics, and competitive balance metrics, the analysis establishes a framework for monitoring league development, evaluating policy effectiveness, and informing strategic decision-making on regulatory measures that drive sustainable growth.<br></div>
@@ -49,7 +45,23 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""
+    transfermarkt_text = mo.md("""
+
+    Transfermarkt uses a crowdsourced "wisdom of the crowd" approach rather than algorithmic calculations. The platform employs over 80 staff members and more than 1,000 volunteers who debate and determine player values through community forums. Users submit evidence-based arguments about market values, which staff members review alongside their own research to arrive at final figures. The methodology considers transfer bids received, actual fees paid, players' roles within clubs, performance at season start, personal transfer situations, and contract lengths. However, these valuations explicitly aim to reflect expected market value rather than actual transfer fees.<br>
+    Team valuations aggregate individual player values, while league valuations sum all club values within a competition. The platform updates values at scheduled intervals throughout the season, with different leagues receiving updates on different dates. Despite its subjective methodology, Transfermarkt has become the de facto industry standard, with clubs, agents, and even legal proceedings using these figures as reference points. Research validates this approach. Academic studies show Transfermarkt valuations correlate strongly with actual transfer outcomes and can predict international soccer results effectively.
+
+    #### **Alternative Valuation Platforms and Models**
+    - **CIES Football Observatory** employs a scientific statistical model
+    - **Football Benchmark** (formerly KPMG Football Benchmark) uses proprietary algorithms
+    - **TransferRoom** created an Estimated Transfer Value based on data from their platform
+
+    #### References
+    - [Testing the Wisdom of Crowds in the field](https://www.sciencedirect.com/science/article/abs/pii/S0169207017300754)
+    - [Information Precision in Online Communities: Player Valuations on www.Transfermarkt.De](https://journals.sagepub.com/doi/10.1177/155862351801300402?utm_source=researchgate.net&medium=article)
+    """)
+
+
+    mo.md(f"""
     <span class="custom-title">WITHIN-LEAGUE PERFORMANCE ANALYSIS</span>
 
     <div class="ptext">This section evaluates club performance relative to their financial positioning by comparing league standings against market valuations. The analysis reveals which clubs maximize their resources effectively versus those underperforming relative to their market strength.<br><br>
@@ -58,19 +70,41 @@ def _(mo):
 
     <b>-  Season Performance Matrix</b>: Scatter plot displaying market value rank (x-axis) versus league position (y-axis) with reference diagonal and individual club markers highlighting over/underperformance patterns for the current season<br><br>
 
-    <b>-  Multi-Season Performance Trajectory</b>: Five-season trend analysis tracking individual club performance consistency and evolution patterns<br><br></div>
+    <b>-  Multi-Season Performance Trajectory</b>: Five-season trend analysis tracking individual club performance consistency and evolution patterns<br><br>
+
+    {mo.hstack( ["",mo.accordion(
+        {
+            "**Transfermarkt Player Valuation Methodology**": transfermarkt_text
+        }
+    ),""],justify="start")}
+
+
+    </div>
     """)
     return
 
 
 @app.cell(hide_code=True)
+def _(filtered_combined_df, mo):
+    clubs_drop = mo.ui.dropdown(filtered_combined_df.Club_x.unique(), value=filtered_combined_df.Club_x.unique()[0], label="Clubs")
+    return (clubs_drop,)
+
+
+@app.cell(hide_code=True)
+def _(combined_df, mo):
+    leagues_drop = mo.ui.dropdown(combined_df.League.unique(),value="Pro League" ,label="League")
+    seasons_drop = mo.ui.dropdown(combined_df.Season.unique(), value = "2024/2025",label="Season")
+    return leagues_drop, seasons_drop
+
+
+@app.cell
 def test_cell_html(
     combined_df,
     leagues_drop,
-    logos_uaepl_opta,
     mo,
     over_under_performance_plot,
     seasons_drop,
+    transfermarkt_logo,
 ):
 
 
@@ -79,17 +113,15 @@ def test_cell_html(
     over_under_plot = over_under_performance_plot(filtered_combined_df)
 
 
-    season_name = str(seasons_drop.value)+"/"+str(seasons_drop.value+1)
-
     title_over_under = mo.md("""
     <span class="custom-font">OVER/UNDER PERFORMANCE</span>
     """
     )
 
-    subtitle_over_under = mo.md(f"""<span class="subtitle-font">LEAGUE POSITION VS MARKET VALUE FOR <b>{season_name}</b> SEASON</span>"""
+    subtitle_over_under = mo.md(f"""<span class="subtitle-font">LEAGUE POSITION VS MARKET VALUE FOR <b>{seasons_drop.value}</b> SEASON</span>"""
     )
 
-    chart_over_under = mo.vstack([mo.hstack([mo.vstack([title_over_under, subtitle_over_under],align="start", justify="center"),logos_uaepl_opta], align="stretch",justify="space-around"),over_under_plot])
+    chart_over_under = mo.vstack([mo.hstack([mo.vstack([title_over_under, subtitle_over_under],align="start", justify="center"),transfermarkt_logo], align="stretch",justify="space-around"),over_under_plot])
 
     mo.vstack([mo.hstack([leagues_drop,seasons_drop], justify="center"),chart_over_under])
     return (filtered_combined_df,)
@@ -112,43 +144,45 @@ def _(
 
     combined_filtered = fuzzy_merge(df1=filtered_combined_df,df2=clubs_logos_df,key1="Club_x", key2="clubName", threshold=40)
 
-    club = combined_df[combined_df.Club_x==clubs_drop.value].Club_x.iloc[0]
+    if leagues_drop.value == "Pro League":
+        club = combined_df[combined_df.Club_x==clubs_drop.value].Club_x.iloc[0]
 
-    club_combined_df = combined_df[(combined_df.League==leagues_drop.value)]
+        club_combined_df = combined_df[(combined_df.League==leagues_drop.value)]
 
-    global_league_plot = over_under_performance_highlight(club_combined_df, clubs_drop.value, clubs_mapping)
+        global_league_plot = over_under_performance_highlight(club_combined_df, clubs_drop.value, clubs_mapping)
 
-    title_global = mo.md("""
-    <span class="custom-font">OVER/UNDER PERFORMANCE</span>
-    """
-    )
+        title_global = mo.md("""
+        <span class="custom-font">OVER/UNDER PERFORMANCE TREND</span>
+        """
+        )
 
-    subtitle_global = mo.md(f"<span class='subtitle-font'>LEAGUE POSITION VS MARKET VALUE FOR <b>{clubs_drop.value.upper()}</b>  ACROSS SEASONS</span>"
+        subtitle_global = mo.md(f"<span class='subtitle-font'>RANK DIFFERENTIAL LEAGUE POSITION VS MARKET VALUE FOR <b>{clubs_drop.value.upper()}</b>  ACROSS SEASONS</span>"
+        )
 
-    )
+        mapped_club = utils.get_mapped_entity(clubs_mapping,entity =club, source_from="transfermarkt",source_to="standard",col_name="name",col_type="club")
+
+        logo_url = utils.get_club_logo(clubs_mapping,entity_name=mapped_club)
+
+        club_src = (
+            combined_filtered[combined_filtered.Club_x==clubs_drop.value].url.iloc[0]
+        )
+        club_logo = mo.image(src=logo_url, width="85px", height="45px", rounded=True)
+
+        chart_over_under_seasons = mo.vstack([mo.hstack([mo.vstack([title_global, subtitle_global],align="start", justify="center"),mo.hstack([club_logo], align="center", justify="center")], align="center",justify="center"),global_league_plot])
 
 
-    mapped_club = utils.get_mapped_entity(clubs_mapping,entity =club, source_from="transfermarkt",source_to="standard",col_name="name",col_type="club")
+        over_under = mo.vstack([clubs_drop,chart_over_under_seasons])
 
-    logo_url = utils.get_club_logo(clubs_mapping,entity_name=mapped_club)
-
-    club_src = (
-        combined_filtered[combined_filtered.Club_x==clubs_drop.value].url.iloc[0]
-    )
-    club_logo = mo.image(src=logo_url, width="80px", height="50px", rounded=True)
-
-    chart_over_under_seasons = mo.vstack([mo.hstack([mo.vstack([title_global, subtitle_global],align="start", justify="center"),mo.hstack([club_logo], align="center", justify="center")], align="stretch",justify="space-around"),global_league_plot])
-
-    mo.vstack([clubs_drop,chart_over_under_seasons])
+    over_under
     return (clubs_logos_df,)
 
 
 @app.cell(hide_code=True)
 def _(
-    logos_uaepl_opta,
     market_value_contract_value_24_25,
     mo,
     over_under_performance_plot,
+    transfermarkt_logo,
 ):
     def plot_o_u_points_contract(df,x_col,y_col,diff_col):
 
@@ -159,14 +193,14 @@ def _(
         season_name = "2024/2025"
 
         title_over_under = mo.md("""
-        <span class="custom-font">OVER/UNDER PERFORMANCE</span>
+        <span class="custom-font">PERFORMANCE RELATIVE TO CONTRACT VALUE</span>
         """
         )
 
         subtitle_over_under = mo.md(f"""<span class="subtitle-font">LEAGUE POSITION VS CONTRACT VALUE FOR <b>{season_name}</b> SEASON</span>"""
         )
 
-        chart_over_under = mo.vstack([mo.hstack([mo.vstack([title_over_under, subtitle_over_under],align="start", justify="center"),logos_uaepl_opta], align="stretch",justify="space-around"),over_under_plot])
+        chart_over_under = mo.vstack([mo.hstack([mo.vstack([title_over_under, subtitle_over_under],align="start", justify="center"),transfermarkt_logo], align="stretch",justify="space-around"),over_under_plot])
 
         return chart_over_under
 
@@ -175,17 +209,36 @@ def _(
 
 
 @app.cell(hide_code=True)
-def _(plot_scatter_value, value_24_25_df):
+def _(mo, plot_scatter_value, transfermarkt_logo, value_24_25_df):
     # Usage:
-    fig_value = plot_scatter_value(value_24_25_df, x='averageCompensation', y='Average_Market_Value_Numeric', logo_col='url', category='Club_x')
-    fig_value
+
+    def plot_contract_market_value():
+
+        over_under_plot = plot_scatter_value(value_24_25_df, x='Average Player Compensation', y='Average Market Value', logo_col='url', category='Club_x')
+
+
+        season_name = "2024/2025"
+
+        title_over_under = mo.md("""
+        <span class="custom-font">MARKET VALUE RELATIVE TO CONTRACT VALUE</span>
+        """
+        )
+
+        subtitle_over_under = mo.md(f"""<span class="subtitle-font">AVERAGE MARKET VALUE VS AVERAGE PLAYER COMPENSATION FOR <b>{season_name}</b> SEASON</span>"""
+        )
+
+        chart_over_under = mo.vstack([mo.hstack([mo.vstack([title_over_under, subtitle_over_under],align="start", justify="center"),transfermarkt_logo], align="stretch",justify="space-around"),over_under_plot])
+
+        return chart_over_under
+
+    plot_contract_market_value()
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md("""
-    <span class="custom-title">AFC CHAMPIONS LEGUE PERFORMANCE</span>
+    <span class="custom-title">AFC CHAMPIONS LEAGUE PERFORMANCE</span>
 
     <div class="ptext">This analysis examines competitive depth and success within Asia's premier club competition across the past four seasons, utilizing three key performance indicators per participating nation:<br><br>
 
@@ -211,21 +264,29 @@ def _(country_competition_appearances_stage_wins, mo):
 
     competition_singleselect = mo.ui.dropdown(country_competition_appearances_stage_wins.competition_name.unique(),label="Competition",value="AFC Champions League Elite")
 
-    country_highlight =  mo.ui.dropdown(country_competition_appearances_stage_wins.country.unique(),label="Highlight",value=None)
-
     value_mapping = {"Appearances":"appearances", "Number Teams":"nr_teams", "Points": "points","Average Stage Points":"avg_per_stage_points_per_team", "Average Appearances":"avg_appearances_per_team"}
 
     value_selection = mo.ui.dropdown(value_mapping.keys(), label="Type", value="Average Stage Points")
-
-    selections_countries_competition = mo.hstack([countries_multiselect,competition_singleselect,country_highlight,value_selection], justify="center",)
     return (
         competition_singleselect,
         countries_multiselect,
-        country_highlight,
-        selections_countries_competition,
         value_mapping,
         value_selection,
     )
+
+
+@app.cell(hide_code=True)
+def _(
+    competition_singleselect,
+    countries_multiselect,
+    country_competition_appearances_stage_wins,
+    mo,
+    value_selection,
+):
+    country_selected_list = country_competition_appearances_stage_wins[country_competition_appearances_stage_wins.country.isin(countries_multiselect.value)]["country"].unique()
+    country_highlight =  mo.ui.dropdown(country_selected_list,label="Highlight",value=None)
+    selections_countries_competition = mo.hstack([countries_multiselect,competition_singleselect,country_highlight,value_selection], justify="center",)
+    return country_highlight, selections_countries_competition
 
 
 @app.cell(hide_code=True)
@@ -240,7 +301,6 @@ def _(
     mo,
     plot_competition_country_bars_highlight_line,
     selections_countries_competition,
-    uaepl_logo_landscape,
     value_mapping,
     value_selection,
 ):
@@ -256,7 +316,7 @@ def _(
     competition_logo_icon = mo.image(src=competition_url, width="80px", height="60px", rounded=True)
 
 
-    logos = mo.hstack([uaepl_logo_landscape,competition_logo_icon], align="center", justify="center")
+    logos = mo.hstack([competition_logo_icon], align="center", justify="end")
 
     title_afc = mo.md(f"""<span class="custom-font">{value_selection.value.upper()}</span>""")
 
@@ -307,7 +367,7 @@ def _(mo):
 
     <b>Visual:</b> Multi-league market value evolution chart (2020-2025 seasons)<br><br>
 
-    <b>Methodological Note:</b> While Transfermarkt valuations serve as useful indicators of league development and attractiveness, accuracy limitations exist. Alternative valuation methodologies should be developed for comprehensive financial assessment.<br><br></div>
+    </div>
     """)
     return
 
@@ -323,19 +383,18 @@ def _(
     mo,
     plot_leagues_market_value,
     transfermarkt_logo,
-    uaepl_logo_landscape,
 ):
     agg= "Total"
 
     leagues_market_value_plot = plot_leagues_market_value(market_value_df, league_selections=leagues_selection.value, highlight_league= league_highlighted.value,agg = agg_selection.value,leagues_mapping=leagues_mapping)
 
-    logo_market_value = mo.hstack([uaepl_logo_landscape,transfermarkt_logo], align="center", justify="center")
+    logo_market_value = mo.hstack([transfermarkt_logo], align="center", justify="center")
 
     title_market_value = mo.md(f"""<span class="custom-font">{agg_selection.value.upper()} MARKET VALUE</span>""")
 
     subtitle_market_value  = mo.md("""<span class="subtitle-font">MARKET VALUE ACCORDING TO TRANSFERMARKT</span>""")
 
-    mo.vstack([ league_market_value_selections ,mo.vstack([mo.hstack([mo.vstack([title_market_value, subtitle_market_value],gap=-1,align="start", justify="center"),logo_market_value], align="center", gap=12.5),leagues_market_value_plot])])
+    mo.vstack([ league_market_value_selections ,mo.vstack([mo.hstack([mo.vstack([title_market_value, subtitle_market_value],gap=-1,align="start", justify="center"),logo_market_value], align="center",justify="end", gap=12.5),leagues_market_value_plot])])
     return
 
 
@@ -371,9 +430,16 @@ def _(mo):
     return
 
 
+@app.cell
+def _(combined_df):
+    combined_df.League.unique()
+    return
+
+
 @app.cell(hide_code=True)
 def _(competitive_measures, mo):
-    competitive_measures_league = mo.ui.multiselect(competitive_measures.League.unique(), label="Leagues", value=[ 'JAP1',   'QSL', 'RSK1', 'SA1', 'UAE1'])
+    competitive_measures_league = mo.ui.multiselect(competitive_measures.League.unique(), label="Leagues", value=[  'Saudi League', 'Stars League', 'J1 League',
+           'K League 1', 'Pro League'])
 
     competitive_measures_season = mo.ui.multiselect(competitive_measures.Season.unique(), label="Seasons", value=competitive_measures.Season.unique()[:-1])
 
@@ -396,25 +462,24 @@ def _(
     competitive_measures_season,
     competitive_quadrant_measure,
     leagues_mapping,
-    uaepl_logo_landscape,
 ):
-    competitive_balance_plot(competitive_measures,league_selections=competitive_measures_league,season_selections=competitive_measures_season,highlight_league=competitive_measures_highlight,measure=competitive_quadrant_measure,uaepl_logo=uaepl_logo_landscape,leagues_mapping=leagues_mapping)
+    competitive_balance_plot(competitive_measures,league_selections=competitive_measures_league,season_selections=competitive_measures_season,highlight_league=competitive_measures_highlight,measure=competitive_quadrant_measure,uaepl_logo="",leagues_mapping=leagues_mapping)
     return
 
 
 @app.cell(hide_code=True)
-def _(competitive_measures, mo, np):
-    competitive_quadrant_league = mo.ui.multiselect(competitive_measures.League.unique(), label="Leagues", value=[ 'JAP1',   'QSL', 'RSK1', 'SA1', 'UAE1'])
+def _(competitive_measures, mo):
+    competitive_quadrant_league = mo.ui.multiselect(competitive_measures.League.unique(), label="Leagues", value=[ 'Saudi League', 'Stars League', 'J1 League',
+           'K League 1', 'Pro League'])
 
-    competitive_quadrant_season = mo.ui.dropdown(competitive_measures.Season.unique(), label="Seasons",value=np.int64(2024) )
+    competitive_quadrant_season = mo.ui.dropdown(competitive_measures.Season.unique(), label="Seasons",value="2024/2025" )
 
     competitive_quadrant_highlight = mo.ui.dropdown(competitive_measures.League.unique(), label="League Highlight", value=None)
 
     competitive_quadrant_measure =  mo.ui.dropdown(["Gini Points", "Gini Value","HHI Points","HHI Value"], label="Measure", value="Gini Points")
 
-    competitive_quadrant_selections = mo.hstack([competitive_quadrant_league,competitive_quadrant_season,competitive_quadrant_highlight, competitive_quadrant_measure],justify="center")
+    competitive_quadrant_selections = mo.hstack([competitive_quadrant_league,competitive_quadrant_season, competitive_quadrant_measure],justify="center")
     return (
-        competitive_quadrant_highlight,
         competitive_quadrant_league,
         competitive_quadrant_measure,
         competitive_quadrant_season,
@@ -425,7 +490,6 @@ def _(competitive_measures, mo, np):
 @app.cell(hide_code=True)
 def test_cell_3(
     competitive_measures,
-    competitive_quadrant_highlight,
     competitive_quadrant_league,
     competitive_quadrant_season,
     competitive_quadrant_selections,
@@ -436,15 +500,16 @@ def test_cell_3(
 ):
     measure_quadrant = "Points"
 
-    plot_quadrant = plot_gini_hhi_quadrants(competitive_measures,leagues_selection=competitive_quadrant_league,seasons_selection= competitive_quadrant_season,highlight_league=competitive_quadrant_highlight, measure=measure_quadrant, leagues_mapping=leagues_mapping)
+    plot_quadrant = plot_gini_hhi_quadrants(competitive_measures,leagues_selection=competitive_quadrant_league,seasons_selection= competitive_quadrant_season, measure=measure_quadrant, leagues_mapping=leagues_mapping)
+
 
     if measure_quadrant=="Value":
         measure_quadrant = "Market Value"
 
-    season = str(competitive_quadrant_season.value) + "/" + str(competitive_quadrant_season.value+1)
+
 
     title_quadrant = mo.md(f"""<span class="custom-font">LEAGUES {measure_quadrant.upper()} BALANCE - GINI VS HHI </span>""")
-    subtitle_quadrant = mo.md(f"""<span class="subtitle-font"><b>{measure_quadrant.upper()}</b> DISTRIBUTION BENCHMARKING LEAGUES FOR <b>{season}</b></span>""")
+    subtitle_quadrant = mo.md(f"""<span class="subtitle-font"><b>{measure_quadrant.upper()}</b> DISTRIBUTION BENCHMARKING LEAGUES FOR <b>{competitive_quadrant_season.value}</b></span>""")
 
     logo_uaepl = mo.hstack([uaepl_logo_landscape,], align="center", justify="center")
 
@@ -453,7 +518,7 @@ def test_cell_3(
                    mo.vstack(
                        [mo.hstack(
                            [mo.vstack(
-                               [title_quadrant,subtitle_quadrant],gap=-1,align="start", justify="center"),logo_uaepl], align="center", gap=8),plot_quadrant])])
+                               [title_quadrant,subtitle_quadrant],gap=-1,align="start", justify="center")], align="center", gap=8),plot_quadrant])])
     return
 
 
@@ -462,16 +527,19 @@ def _():
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""
+    opta_text = mo.md("""
+
+    Opta’s rankings are based on a hierarchical Elo-based rating system that scores over 13,000 football teams from 183 countries globally on a scale from 0 (lowest) to 100 (highest). The system analyzes match results from millions of games since 1990, updating points after each result; teams gain or lose Elo points based on the opponent's strength, victory margin, and competition context. To make rankings comparable worldwide, Opta’s algorithm combines team-level Elo with adjustments for league, country, and continent, providing a multi-dimensional assessment of relative strength. Rankings are updated daily and are used for cross-league, cross-continent comparisons by analysts, clubs, media, and bettors. For the full explanation and public reference, see the Opta Power Rankings page on [The Analyst](https://theanalyst.com/articles/opta-power-rankings-update-2024-25-biggest-winners-losers).
+    """)
+
+
+    mo.md(f"""
     <span class="custom-title">OPTA POWER RANKINGS</span>
     <div class="ptext">
     The Opta Power Rankings system employs a modified Elo methodology to quantify league strength based on international competitive results. This metric serves as a reliable proxy for assessing relative league quality and global standing through systematic tracking of cross-border match outcomes.<br><br>
 
-    <b>Reference:</b> [Include Opta methodology article link]<br><br>
-
-    <b>Visuals</b> (tracking progression since July 2022):<br><br>
 
     - <b>Confederation Rankings:</b> Positional trends within respective continental federations<br>
 
@@ -479,22 +547,37 @@ def _(mo):
     - <b>Club Global Rankings:</b> Individual club performance in worldwide context<br>
 
     - <b>Club Confederation Rankings:</b> Club standings within continental competition<br>
+    <br><br>
 
+    {mo.hstack( ["",mo.accordion(
+        {
+            "**Opta Power Rankings Explained**": opta_text
+        }
+    ),""], justify="start")}
     <br>
     </div>
     """)
+
+
+
     return
 
 
 @app.cell(hide_code=True)
 def _(mo, pr_df):
-    confederations = mo.ui.multiselect(pr_df.confederationUuid.unique(),label="Confederations", value=["7yck0z0f9rlpeyatanjc1ylzp"])
-    countries = mo.ui.multiselect(pr_df.country.unique(),label="Countries", value=["Saudi Arabia", "United Arab Emirates","Portugal","Japan","Korea Republic","Qatar","England"])
-    return confederations, countries
+    confederations = mo.ui.multiselect(pr_df.confederationName.unique(),label="Confederations", value=["AFC","UEFA"])
+    return (confederations,)
 
 
 @app.cell(hide_code=True)
-def _(confederations, countries, mo, pr_df):
+def _(confederations, mo, pr_df):
+    countries = mo.ui.multiselect(pr_df[pr_df.confederationName.isin(["AFC"])].country.unique(),label="Countries",value=["United Arab Emirates","Saudi Arabia","Qatar","Korea Republic","Japan"])
+    countries_global = mo.ui.multiselect(pr_df[pr_df.confederationName.isin(confederations.value)].country.unique(),label="Countries",value=["United Arab Emirates","Saudi Arabia","Qatar","Korea Republic","Japan","England","Spain","Italy","Germany"])
+    return countries, countries_global
+
+
+@app.cell(hide_code=True)
+def _(confederations, countries, countries_global, mo, pr_df):
     leagues = mo.ui.multiselect(pr_df[pr_df.country.isin(countries.value)].competitionName.unique(),label="Leagues", value=[
 
       "Saudi League",
@@ -503,8 +586,20 @@ def _(confederations, countries, mo, pr_df):
       "K League 1",
       "Stars League"
     ])
+
+    leagues_global = mo.ui.multiselect(pr_df[pr_df.country.isin(countries_global.value)].competitionName.unique(),label="Leagues", value=[
+
+      "Saudi League",
+      "J1 League",
+      "Pro League",
+      "K League 1",
+      "Stars League",
+        "Premier League"
+    ])
+
+
     power_rankings_selections = mo.hstack([confederations,countries,leagues], justify="center")
-    return leagues, power_rankings_selections
+    return leagues, leagues_global
 
 
 @app.cell(hide_code=True)
@@ -513,16 +608,15 @@ def _(
     countries,
     leagues,
     leagues_mapping,
-    logos_uaepl_opta,
     mo,
+    opta_logo,
     plot_confederation_league_rankings,
-    power_rankings_selections,
     pr_df,
 ):
     conf_league_plot = plot_confederation_league_rankings(pr_df,confederations=confederations.value,countries=countries.value,highlight_league=None,leagues=leagues.value, leagues_mapping=leagues_mapping)
 
     title = mo.md("""
-    <span class="custom-font">LEAGUE CONFEDERATION POWER RANKING</span>
+    <span class="custom-font">LEAGUE POWER RANKING IN AFC</span>
     """
     )
 
@@ -532,21 +626,26 @@ def _(
     """
     )
 
-    mo.vstack([power_rankings_selections,mo.vstack([mo.hstack([mo.vstack([title, subtitle],align="start", justify="center",gap=-1),logos_uaepl_opta], align="center",justify="space-around", gap=5.5),conf_league_plot])])
+    confederations_selections = mo.hstack([countries,leagues], justify="center")
+
+    league_rankings_frame = mo.vstack([confederations_selections,mo.vstack([mo.hstack([mo.vstack([title, subtitle],align="start", justify="center",gap=-1),opta_logo], align="center",justify="space-around", gap=5.5),conf_league_plot])], gap=1.5)
+
+    league_rankings_frame
     return
 
 
 @app.cell(hide_code=True)
 def _(
-    countries,
-    leagues,
+    confederations,
+    countries_global,
+    leagues_global,
     leagues_mapping,
-    logos_uaepl_opta,
     mo,
+    opta_logo,
     plot_global_league_rankings,
     pr_df,
 ):
-    global_league_power_ranking_plot = plot_global_league_rankings(pr_df,countries=countries.value,leagues=leagues.value, highlight_league=None,leagues_mapping=leagues_mapping)
+    global_league_power_ranking_plot = plot_global_league_rankings(pr_df,countries=countries_global.value,leagues=leagues_global.value, highlight_league=None,leagues_mapping=leagues_mapping)
 
     title_global_pr = mo.md("""
     <span class="custom-font">LEAGUE GLOBAL POWER RANKING</span>
@@ -559,19 +658,21 @@ def _(
     """
     )
 
-    mo.vstack([mo.hstack([mo.vstack([title_global_pr, subtitle_global_pr],gap=-1,align="start", justify="center"),logos_uaepl_opta], align="center",justify="space-around", gap=10.5),global_league_power_ranking_plot])
+    global_selections = mo.hstack([confederations, countries_global, leagues_global], justify="center")
+
+    mo.vstack([global_selections,mo.hstack([mo.vstack([title_global_pr, subtitle_global_pr],gap=-1,align="start", justify="center"),opta_logo], align="center",justify="space-around", gap=10.5),global_league_power_ranking_plot])
     return
 
 
 @app.cell(hide_code=True)
 def _(
-    countries,
-    leagues,
+    countries_global,
+    leagues_global,
     leagues_mapping,
     plot_global_league_rankings_faceted_highlight,
     pr_df,
 ):
-    plot_global_league_rankings_faceted_highlight(pr_df,countries=countries.value,leagues=leagues.value,leagues_mapping=leagues_mapping)
+    plot_global_league_rankings_faceted_highlight(pr_df,countries=countries_global.value,leagues=leagues_global.value,leagues_mapping=leagues_mapping)
     return
 
 
@@ -579,10 +680,11 @@ def _(
 def _(
     club_highlight,
     clubs_mapping,
-    countries,
-    leagues,
-    logos_uaepl_opta,
+    clubs_selection,
+    countries_global,
+    leagues_global,
     mo,
+    opta_logo,
     plot_club_rankings,
     power_rankings_selection,
     pr_df,
@@ -603,11 +705,11 @@ def _(
         """
         )
 
-        plot_club = plot_club_rankings(pr_df,clubs_mapping,countries=countries.value,leagues=leagues.value, highlight_league="Pro League",type_ranking=type_ranking.value,  highlight_club=club_highlight.value)
+        plot_club = plot_club_rankings(pr_df,clubs_mapping,countries=countries_global.value,leagues=leagues_global.value,type_ranking=type_ranking.value,clubs_selected = clubs_selection.value,  highlight_club=club_highlight.value)
 
         return mo.vstack([power_rankings_selection,\
                    mo.hstack([mo.vstack([title_global_pr,\
-                                         subtitle_global_pr],gap=-1,align="start", justify="center"),logos_uaepl_opta],\
+                                         subtitle_global_pr],gap=-1,align="start", justify="center"),opta_logo],\
                              align="center",justify="space-around", gap=10.5),plot_club])
 
     plot_club_rank()
@@ -645,17 +747,22 @@ def _(countries, leagues, mo):
     country_selection = mo.ui.dropdown(countries.value,label="Country", value=countries.value[0]
         )
     type_ranking = mo.ui.dropdown(["Global","Confederation"],label="Type", value="Global")
-    return country_selection, league, type_ranking
+    return (type_ranking,)
 
 
 @app.cell(hide_code=True)
-def _(country_selection, league, mo, pr_df, type_ranking):
-    clubs = pr_df[(pr_df.country==country_selection.value)&(pr_df.competitionName==league.value)].contestantClubName.unique()
+def _(countries_global, leagues_global, mo, pr_df, type_ranking):
+    clubs = pr_df[(pr_df.country.isin(countries_global.value))&(pr_df.competitionName.isin(leagues_global.value))].contestantClubName.unique()
 
-    club_highlight = mo.ui.dropdown(clubs,label="Team")
+    club_highlight = mo.ui.dropdown(clubs,label="Club Highlight", searchable=True)
 
-    power_rankings_selection = mo.hstack([type_ranking,club_highlight], justify="center")
-    return club_highlight, power_rankings_selection
+    selection_clubs = ['Liverpool FC', 'Arsenal FC', 'Manchester City FC', 'Chelsea FC', 'Aston Villa FC', 'Newcastle United FC', 'Crystal Palace FC', 'Brighton & Hove Albion FC', 'AFC Bournemouth', 'Brentford FC', 'Nottingham Forest FC', 'Manchester United FC', 'Everton FC', 'Tottenham Hotspur FC', 'Fulham FC', 'West Ham United FC', 'Wolverhampton Wanderers FC', 'Burnley FC', 'Leeds United FC', 'Al Hilal FC', 'Sunderland AFC', 'Al Nassr FC', 'Al Ittihad Club', 'Al Ahli FC', 'Al Shabab FC', 'Shabab Al Ahli Club', 'Al-Qadsiah Al Khubar', 'Al Sadd SC', 'Al Wasl Club', 'Sharjah FC', 'Al Wahda FC', 'Al Ain FC', 'Al Duhail SC', 'Al Jazira Club', 'Al Nasr SC', 'Al Rayyan SC', 'Ajman Club', 'Al Orobah FC', 'Al Gharafa SC', 'Al Riyadh SC', 'Al Wehda FC', 'Al Ittihad Kalba', 'Dibba FC', 'Al Bataeh Club', 'Khorfakkan Club', 'Al Dhafra FC', 'Bani Yas Club', 'Al Ahli SC (Doha)', 'Qatar SC', 'Al Orooba', 'Dibba Al Hisn SC', 'Emirates Club', 'Hatta Club']
+
+
+    clubs_selection = mo.ui.multiselect(clubs,label="Clubs", value=selection_clubs)
+
+    power_rankings_selection = mo.hstack([type_ranking,clubs_selection,club_highlight], justify="center")
+    return club_highlight, clubs_selection, power_rankings_selection
 
 
 @app.cell(hide_code=True)
@@ -759,24 +866,11 @@ def _(mo):
     return
 
 
-@app.cell
-def _():
-    return
-
-
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    # Setup
-    """)
-    return
-
-
-@app.cell
-def _(mo):
-    mo.md(r"""
-    ## Import Libraries
-    """)
+    ## ...
+    """).style({"color":"#fff"})
     return
 
 
@@ -828,7 +922,6 @@ def _():
         html_table_ranking,
         mo,
         normalized_hhi,
-        np,
         over_under_performance_highlight,
         over_under_performance_plot,
         pd,
@@ -840,7 +933,6 @@ def _():
         plot_global_league_rankings_faceted_highlight,
         plot_leagues_market_value,
         plot_scatter_value,
-        render_html_table,
         transform_names,
         utils,
     )
@@ -934,7 +1026,7 @@ def _(mo):
     uaepl_src = (
         "assets/images/logos/Icon - positive@4x.png"
     )
-    uaepl_logo_icon = mo.image(src=uaepl_src, width="160px", height="120px", rounded=True)
+    uaepl_logo_icon = mo.image(src=uaepl_src, width="190px", height="120px", rounded=True)
 
 
     uaepl_land_src = (
@@ -950,52 +1042,14 @@ def _(mo):
 
 
     logos_uaepl_opta = mo.hstack([uaepl_logo_landscape,opta_logo], align="center", justify="center")
-    return logos_uaepl_opta, transfermarkt_logo, uaepl_logo_landscape
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    # Load Data
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    ## Countries, Leagues, Teams Mapping
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    ### mappings
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    ## Transfermarkt
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    ### transfer market loadind standings and market value
-    """)
-    return
+    return opta_logo, transfermarkt_logo, uaepl_logo_landscape
 
 
 @app.cell
-def _(gini_coefficient, normalized_hhi, pd):
+def _(gini_coefficient, leagues_mapping, normalized_hhi, pd, utils):
     combined_df = pd.read_csv("data/transfermarkt/standings_market_value.csv")
+    combined_df["League"] = combined_df.League.replace(utils.get_mapping_dict(leagues_mapping,"transfermarkt","opta","league","name"))
+    combined_df["Season"] = combined_df["Season"].apply(utils.normalize_season)
 
     market_value_df = combined_df.groupby(["League","Season"]).agg(
             total_market_value=("Total_Market_Value_Numeric", "sum"),
@@ -1014,7 +1068,7 @@ def _(gini_coefficient, normalized_hhi, pd):
 
 @app.cell
 def _(clubs_logos_df, combined_df, contract_per_club, fuzzy_merge):
-    market_value_24_25 = fuzzy_merge(df1=combined_df[(combined_df.League=="UAE1")&(combined_df.Season==2024)],df2=clubs_logos_df,key1="Club_x",key2="transfermarktClub", threshold=40)
+    market_value_24_25 = fuzzy_merge(df1=combined_df[(combined_df.League=="Pro League")&(combined_df.Season=="2024/2025")],df2=clubs_logos_df,key1="Club_x",key2="transfermarktClub", threshold=40)
 
 
     market_value_contract_value_24_25 = market_value_24_25.merge(contract_per_club, left_on="clubName",right_on="club", how="left")
@@ -1028,23 +1082,14 @@ def _(clubs_logos_df, combined_df, contract_per_club, fuzzy_merge):
     market_value_contract_value_24_25['rankDiffPointsContractTotal'] = market_value_contract_value_24_25['totalRank'] -market_value_contract_value_24_25['Rank']
 
     value_24_25_df = market_value_contract_value_24_25[['Club_x','url','Points','Average_Market_Value_Numeric', 'Total_Market_Value_Numeric','totalCompensation', 'averageCompensation']]
+
+    value_24_25_df = value_24_25_df.rename(columns={
+        "Average_Market_Value_Numeric": "Average Market Value",
+        "Total_Market_Value_Numeric": "Total Market Value",
+        "totalCompensation":"Total Player Compensation",
+        "averageCompensation":"Average Player Compensation",
+    })
     return market_value_contract_value_24_25, value_24_25_df
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    ## Sportsmonks
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    ### sportsmonks fixtures and leagues
-    """)
-    return
 
 
 @app.cell
@@ -1099,21 +1144,7 @@ def _():
 
 
 @app.cell
-def _(leagues_df):
-    leagues_df
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    ## Opta
-    """)
-    return
-
-
-@app.cell
-def _(DeltaTable, pd):
+def _(DeltaTable, confederations_map, pd):
     # Local path or remote storage URI
     competitions_table_path = "data/lake/silver/competitions"
 
@@ -1129,6 +1160,8 @@ def _(DeltaTable, pd):
     pr_df = dt.to_pandas()
 
     pr_df = pd.merge(pr_df,competitions_df,left_on="leagueUuid", right_on="competitionId", how="left")
+
+    pr_df["confederationName"] = pr_df.confederationUuid.replace(confederations_map)
     return (pr_df,)
 
 
@@ -1137,10 +1170,10 @@ def _(confederations, countries, leagues, pd, pr_df):
     df = pr_df[(pr_df.country.isin(countries.value)) &(pr_df.competitionName.isin(leagues.value))]
 
 
-    df = df.groupby(['confederationUuid','leagueUuid', 'countryUuid', 'rankingDate','competitionId', 'competitionName', 'country']).agg({"leagueConfederationRank":"min","leagueGlobalRank":"min"}).reset_index()
+    df = df.groupby(['confederationName','leagueUuid', 'countryUuid', 'rankingDate','competitionId', 'competitionName', 'country']).agg({"leagueConfederationRank":"min","leagueGlobalRank":"min"}).reset_index()
     df["rankingDate"] = pd.to_datetime(df.rankingDate)
 
-    df = df[df.confederationUuid.isin(confederations.value)]
+    df = df[df.confederationName.isin(confederations.value)]
 
     summary = (
             df.sort_values("rankingDate")
@@ -1153,7 +1186,7 @@ def _(confederations, countries, leagues, pd, pr_df):
               )
               .reset_index()
         )
-    return df, summary
+    return (df,)
 
 
 @app.cell
@@ -1163,8 +1196,8 @@ def _(df, html_table_ranking):
 
 
 @app.cell
-def _(render_html_table, summary):
-    render_html_table(summary, compact=False)
+def _():
+    #render_html_table(summary, compact=False)
     return
 
 
@@ -1175,22 +1208,6 @@ def _():
 
 @app.cell
 def _():
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    ## Other
-    """)
-    return
-
-
-@app.cell
-def _(mo):
-    mo.md(r"""
-    ### contract data from AFC Clas
-    """)
     return
 
 
@@ -1221,6 +1238,18 @@ def _(pd, transform_names):
 
     contract_per_category = contract_df[contract_df.teamRegistered=="First team (Professional League)"].groupby(["category"]).agg(totalCompensation=("totalCompensationForTheSeason","sum"),averageCompensation = ("totalCompensationForTheSeason","median")).reset_index().round()
     return (contract_per_club,)
+
+
+@app.cell
+def _():
+    confederations_map = {"7yiwjcnhat6jo3f901h266cwl":"UEFA",
+    "7yck0z0f9rlpeyatanjc1ylzp":"AFC",
+    "7yfrmldo7ozpwui3n6wfcy1n9":"CONCACAF",
+    "7ygvdgl31hirp07yeye1tvsut":"COMMEBOL",
+    "7ye7ksf2tpqaauihjdiuqi6s5":"CAF",
+    "7yhsra4rjw8luu19bqs705uc5":"OFC",
+    }
+    return (confederations_map,)
 
 
 @app.cell
